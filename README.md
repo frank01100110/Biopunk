@@ -1,32 +1,29 @@
 # BIOPUNK — Oltre la membrana
 
-Action roguelike originale per Android, versione 0.2.1. 
+Action roguelike originale per Android, versione 0.2.2. 
 Dungeon procedurale, DNA, mutazioni, combattimento in tempo reale, progressione persistente e boss.
 
-## Build su Termux
+## Build locale (Termux)
 
-Stessa toolchain del progetto FLUX: Android SDK 35, Gradle 8.9, Android Gradle Plugin 8.7.3, OpenJDK 17/21 e aapt2 nativo Termux.
+Stesso percorso usato da Dungeon CI: repository nella HOME di Termux, checkout di origin/main, Gradle Wrapper 8.9, Android SDK 35 e aapt2 nativo Termux. L'APK va in Download.
 
-```bash
-cd ~/storage/downloads
-git clone https://github.com/frank01100110/Biopunk.git
-cd Biopunk
-bash build-termux.sh
-```
-
-L'APK viene esportato in Download come **BIOPUNK-0.2.1-debug.apk**.
-Se la cartella Download non è accessibile, esegui prima `termux-setup-storage` e concedi l'accesso.
-
-Per aggiornare il progetto:
+Prima volta:
 
 ```bash
-cd ~/storage/downloads/Biopunk
-git pull --ff-only
-bash build-termux.sh
+git clone https://github.com/frank01100110/Biopunk.git "$HOME/biopunk-build"
 ```
 
-La build è debug e usa la chiave debug standard di Gradle; conserva questa chiave per installare gli aggiornamenti sopra l'app precedente.
-L'app include il motore Canvas/JavaScript all'interno di una WebView Android isolata, senza permesso Internet. Il codice di gioco è in `app/src/main/assets/index.html`.
+Per compilare ogni versione:
+
+```bash
+cd "$HOME/biopunk-build" &&
+git fetch origin &&
+git switch --detach origin/main &&
+bash ./gradlew --daemon --build-cache -Pandroid.aapt2FromMavenOverride="$PREFIX/bin/aapt2" -PapkExportDir="$HOME/storage/downloads" :app:exportDebugApk
+```
+
+Output: **BIOPUNK-0.2.2-debug.apk** direttamente in Download.
+Il task verifica il contenuto dell'APK e la copia. Firma debug standard, package invariato.
 
 ## Test del motore
 
@@ -49,4 +46,4 @@ I test simulati verificano il budget genetico, le statistiche, 100 genomi casual
 
 ## Correzione 0.2.1
 
-L'APK esportato viene verificato confrontando il contenuto di `assets/index.html` con il sorgente. Per ricompilare da zero usa `bash build-termux.sh --fresh`. La WebView usa un URL versionato e disattiva la cache HTTP senza cancellare i progressi.
+L'APK esportato viene verificato confrontando il contenuto di `assets/index.html` con il sorgente. Per ricompilare da zero usa `bash ./gradlew --no-build-cache --rerun-tasks -Pandroid.aapt2FromMavenOverride=$PREFIX/bin/aapt2 -PapkExportDir=$HOME/storage/downloads :app:clean :app:exportDebugApk`. La WebView usa un URL versionato e disattiva la cache HTTP senza cancellare i progressi.

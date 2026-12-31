@@ -6,17 +6,48 @@ android {
         applicationId 'com.frank.biopunk'
         minSdk 23
         targetSdk 34
-        versionCode 3
-        versionName '0.2.1'
+        versionCode 4
+        versionName '0.2.2'
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
 }
-tasks.register('exportDebugApk', Copy) {
+
+def buildVersion = android.defaultConfig.versionName
+// Same entry point as Dungeon CI and Fare Calculator.
+// Verify the assembled APK before exporting, and run this task on every request.
+tasks.register('exportDebugApk') {
     dependsOn 'assembleDebug'
-    from layout.buildDirectory.file('outputs/apk/debug/app-debug.apk')
-    into providers.gradleProperty('apkExportDir').orElse(rootProject.layout.projectDirectory.dir('dist').asFile.absolutePath)
-    rename { "BIOPUNK-${android.defaultConfig.versionName}-debug.apk" }
+    doLast {
+        def apk = layout.buildDirectory.file('outputs/apk/debug/app-debug.apk').get().asFile
+        if (!apk.isFile() || apk.length() == 0) {
+            throw new GradleException("Compiled APK not found: " + apk)
+        }
+        def gameSource = file('src/main/assets/index.html')
+        if (!gameSource.getText('UTF-8').contains("Roguelike action · v" + buildVersion)) {
+            throw new GradleException("Game version does not match Gradle: " + buildVersion)
+        }
+        new java.util.zip.ZipFile(apk).withCloseable { packaged ->
+            def entry = packaged.getEntry('assets/index.html')
+            if (entry == null || !java.util.Arrays.equals(packaged.getInputStream(entry).bytes, gameSource.bytes)) {
+                throw new GradleException("Compiled APK contains stale or missing game assets")
+            }
+        }
+        def explicit = providers.gradleProperty('apkExportDir')
+        def destination = explicit.isPresent() ?
+            file(explicit.get()) : layout.buildDirectory.dir('export').get().asFile
+        if (!explicit.isPresent()) destination.mkdirs()
+        if (!destination.isDirectory() || !destination.canWrite()) {
+            throw new GradleException("Download directory unavailable: " + destination)
+        }
+        def target = new File(destination, "BIOPUNK-${buildVersion}-debug.apk")
+        java.nio.file.Files.copy(apk.toPath(), target.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+        if (!target.isFile() || java.nio.file.Files.mismatch(apk.toPath(), target.toPath()) != -1) {
+            throw new GradleException("APK export verification failed: " + target)
+        }
+        logger.lifecycle("BIOPUNK " + buildVersion + " — APK verified")
+        logger.lifecycle("APK: " + target.absolutePath + " (" + target.length() + " bytes)")
+    }
 }
