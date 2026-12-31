@@ -39,11 +39,39 @@ elif [[ ! -x "$GRADLE" ]]; then
   printf '%s  %s\n' "$expected" "$tmp/gradle.zip" | sha256sum -c -
   unzip -q "$tmp/gradle.zip" -d "$dest"
 fi
+# Build first, then export the actual APK explicitly. A successful Gradle
+# task alone is not evidence that the file exists in Download.
 out="${APK_EXPORT_DIR:-$HOME/storage/downloads}"
-if [[ ! -d "$out" ]]; then out="$PWD/dist"; mkdir -p "$out"; fi
-args=(--daemon --build-cache "-PapkExportDir=$out")
+if [[ ! -d "$out" ]]; then
+  echo "Cartella di destinazione non accessibile: $out" >&2
+  echo "Esegui termux-setup-storage e riprova, oppure imposta APK_EXPORT_DIR." >&2
+  exit 1
+fi
+out="$(cd -- "$out" && pwd -P)"
+args=(--daemon --build-cache)
 if [[ -n "${PREFIX:-}" && -x "$PREFIX/bin/aapt2" ]]; then
   args+=("-Pandroid.aapt2FromMavenOverride=$PREFIX/bin/aapt2")
 fi
-"$GRADLE" "${args[@]}" :app:exportDebugApk
-echo "APK esportato in: $out"
+"$GRADLE" "${args[@]}" :app:assembleDebug
+
+version="$(sed -nE "s/^[[:space:]]*versionName[[:space:]]+['\"]([^'\"]+)['\"].*/\1/p" app/build.gradle | head -n 1)"
+if [[ -z "$version" ]]; then
+  echo "Impossibile leggere versionName da app/build.gradle." >&2; exit 1
+fi
+apk_dir="app/build/outputs/apk/debug"
+shopt -s nullglob
+apks=("$apk_dir"/*.apk)
+if [[ "${#apks[@]}" -ne 1 || ! -s "${apks[0]:-}" ]]; then
+  echo "ERRORE: atteso un solo APK debug non vuoto in $apk_dir." >&2
+  ls -la "$apk_dir" >&2 || true
+  exit 1
+fi
+source_apk="${apks[0]}"
+dest="$out/BIOPUNK-$version-debug.apk"
+cp -f -- "$source_apk" "$dest"
+if [[ ! -s "$dest" ]] || ! cmp -s -- "$source_apk" "$dest"; then
+  echo "ERRORE: esportazione APK non riuscita: $dest" >&2; exit 1
+fi
+printf '\nAPK COMPILATO, COPIATO E VERIFICATO:\n'
+ls -lh -- "$dest"
+printf '\nPercorso: %s\n' "$dest"
