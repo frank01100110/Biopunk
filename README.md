@@ -1,6 +1,6 @@
 # BIOPUNK — Oltre la membrana
 
-Action roguelike originale per Android, versione 0.2.3. 
+Action roguelike originale per Android, versione 0.3.0. 
 Dungeon procedurale, DNA, mutazioni, combattimento in tempo reale, progressione persistente e boss.
 
 ## Build locale (Termux)
@@ -22,7 +22,7 @@ git switch --detach origin/main &&
 bash ./gradlew --daemon --build-cache -Pandroid.aapt2FromMavenOverride="$PREFIX/bin/aapt2" -PapkExportDir="$HOME/storage/downloads" :app:exportDebugApk
 ```
 
-Output: **BIOPUNK-0.2.3-debug.apk** direttamente in Download.
+Output: **BIOPUNK-0.3.0-debug.apk** direttamente in Download.
 Il task verifica il contenuto dell'APK e la copia. Firma debug standard, package invariato.
 
 ## Test del motore
@@ -51,3 +51,15 @@ L'APK esportato viene verificato confrontando il contenuto di `assets/index.html
 ## Novità 0.2.3
 
 Zoom della telecamera dal 60% al 250% del valore predefinito: pinch su canvas, pulsanti +/−, rotellina, tasti +/− e 0 per il reset. La preferenza resta salvata tra le run; HUD e minimappa non cambiano dimensione.
+
+## Novità 0.3.0 — Evoluzione adattiva
+
+- 6 forme corporee e 8 locomozioni con anatomia animata e statistiche differenti.
+- 16 famiglie di armi biologiche con tre ranghi; fino a quattro famiglie contemporanee. Le armi ravvicinate si attivano automaticamente, quelle a distanza richiedono il comando di fuoco.
+- Nuove armi e ranghi cambiano l'aspetto e il combattimento; le modifiche sono visibili nelle anteprime e nell'archivio.
+- 6 biomi con palette, nemici, pericoli e mutazioni preferenziali nella stessa mappa procedurale connessa.
+- Comandi gestuali predefiniti su touch: trascina nel lato sinistro per muoverti; tieni premuto a destra per sparare con mira automatica. Swipe verso l'alto a destra = scatto (livello 2), doppio tap a destra = impulso (livello 3). L'impulso può assumere effetti delle armi biologiche attive.
+- Pizzica con due dita sulla stessa metà dello schermo per zoomare senza interferire con movimento e fuoco simultanei.
+- Modalità classica selezionabile dal menu. Progressi precedenti conservati.
+
+Test automatici: 200 mappe, 48 combinazioni corpo/locomozione, 16 famiglie e ranghi, mutazioni, simbiosi, archivio, progressione e gesti simulati. Il comportamento su Android reale va verificato sul dispositivo.
