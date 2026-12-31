@@ -1,6 +1,6 @@
 # BIOPUNK — Oltre la membrana
 
-Action roguelike originale per Android, versione 0.2.0. 
+Action roguelike originale per Android, versione 0.2.1. 
 Dungeon procedurale, DNA, mutazioni, combattimento in tempo reale, progressione persistente e boss.
 
 ## Build su Termux
@@ -14,7 +14,7 @@ cd Biopunk
 bash build-termux.sh
 ```
 
-L'APK viene esportato in Download come **BIOPUNK-0.2.0-debug.apk**.
+L'APK viene esportato in Download come **BIOPUNK-0.2.1-debug.apk**.
 Se la cartella Download non è accessibile, esegui prima `termux-setup-storage` e concedi l'accesso.
 
 Per aggiornare il progetto:
@@ -46,3 +46,7 @@ Il test usa DOM/Canvas simulati e non sostituisce un test su un dispositivo Andr
 - Compatibile con i salvataggi della versione precedente; stesso applicationId e firma debug standard.
 
 I test simulati verificano il budget genetico, le statistiche, 100 genomi casuali, la presenza e la stratificazione di tutte le mutazioni e il riutilizzo dall'archivio.
+
+## Correzione 0.2.1
+
+L'APK esportato viene verificato confrontando il contenuto di `assets/index.html` con il sorgente. Per ricompilare da zero usa `bash build-termux.sh --fresh`. La WebView usa un URL versionato e disattiva la cache HTTP senza cancellare i progressi.

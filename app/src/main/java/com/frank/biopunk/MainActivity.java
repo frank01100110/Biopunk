@@ -13,10 +13,19 @@ import android.webkit.WebSettings;
 import android.webkit.ValueCallback;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
+import java.util.Collections;
 
 public final class MainActivity extends Activity {
     private static final String GAME_URL = "https://app.biopunk.invalid/index.html";
     private WebView game;
+
+    private String gameVersion() {
+        try {
+            return getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+        } catch (android.content.pm.PackageManager.NameNotFoundException e) {
+            return Long.toString(System.currentTimeMillis());
+        }
+    }
 
     @Override public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -27,7 +36,10 @@ public final class MainActivity extends Activity {
         game.setOverScrollMode(View.OVER_SCROLL_NEVER);
         game.setVerticalScrollBarEnabled(false);
         game.setHorizontalScrollBarEnabled(false);
+        final String gameUrl = GAME_URL + "?v=" + gameVersion();
         WebSettings settings = game.getSettings();
+        settings.setCacheMode(WebSettings.LOAD_NO_CACHE);
+        game.clearCache(true); // HTTP cache only; keep localStorage and progress.
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
         settings.setAllowFileAccess(false);
@@ -41,12 +53,14 @@ public final class MainActivity extends Activity {
         settings.setLoadWithOverviewMode(true);
         game.setWebViewClient(new WebViewClient() {
             @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
-                return !GAME_URL.equals(r.getUrl().toString());
+                return !gameUrl.equals(r.getUrl().toString());
             }
             @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
-                if (GAME_URL.equals(r.getUrl().toString())) {
+                if (gameUrl.equals(r.getUrl().toString())) {
                     try {
-                        return new WebResourceResponse("text/html", "UTF-8", getAssets().open("index.html"));
+                        WebResourceResponse response = new WebResourceResponse("text/html", "UTF-8", getAssets().open("index.html"));
+                        response.setResponseHeaders(Collections.singletonMap("Cache-Control", "no-store, no-cache, must-revalidate"));
+                        return response;
                     } catch (IOException e) {
                         return empty();
                     }
@@ -58,7 +72,7 @@ public final class MainActivity extends Activity {
             }
         });
         setContentView(game);
-        game.loadUrl(GAME_URL);
+        game.loadUrl(gameUrl);
     }
 
     private void immersive() {

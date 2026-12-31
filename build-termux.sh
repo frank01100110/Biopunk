@@ -48,16 +48,26 @@ if [[ ! -d "$out" ]]; then
   exit 1
 fi
 out="$(cd -- "$out" && pwd -P)"
-args=(--daemon --build-cache)
-if [[ -n "${PREFIX:-}" && -x "$PREFIX/bin/aapt2" ]]; then
-  args+=("-Pandroid.aapt2FromMavenOverride=$PREFIX/bin/aapt2")
-fi
-"$GRADLE" "${args[@]}" :app:assembleDebug
-
 version="$(sed -nE "s/^[[:space:]]*versionName[[:space:]]+['\"]([^'\"]+)['\"].*/\1/p" app/build.gradle | head -n 1)"
 if [[ -z "$version" ]]; then
   echo "Impossibile leggere versionName da app/build.gradle." >&2; exit 1
 fi
+asset="app/src/main/assets/index.html"
+if ! grep -Fq "Roguelike action · v$version" "$asset"; then
+  echo "ERRORE: versione della sorgente HTML diversa da Gradle ($version)." >&2; exit 1
+fi
+command -v unzip >/dev/null || { echo "Installa unzip: pkg install unzip"; exit 1; }
+args=(--daemon --build-cache)
+tasks=(:app:assembleDebug)
+if [[ "${1:-}" == "--fresh" ]]; then
+  args=(--daemon --no-build-cache --rerun-tasks)
+  tasks=(:app:clean :app:assembleDebug)
+fi
+if [[ -n "${PREFIX:-}" && -x "$PREFIX/bin/aapt2" ]]; then
+  args+=("-Pandroid.aapt2FromMavenOverride=$PREFIX/bin/aapt2")
+fi
+printf '\nCompilazione BIOPUNK %s · commit %s\n' "$version" "$(git rev-parse --short HEAD 2>/dev/null || echo locale)"
+"$GRADLE" "${args[@]}" "${tasks[@]}"
 apk_dir="app/build/outputs/apk/debug"
 shopt -s nullglob
 apks=("$apk_dir"/*.apk)
@@ -67,11 +77,15 @@ if [[ "${#apks[@]}" -ne 1 || ! -s "${apks[0]:-}" ]]; then
   exit 1
 fi
 source_apk="${apks[0]}"
+# Verify the actual packaged game, not just the APK filename or file length.
+if ! unzip -p "$source_apk" assets/index.html | cmp -s -- "$asset" -; then
+  echo "ERRORE: l’APK contiene una versione del gioco diversa dalla sorgente. Riprova con --fresh." >&2; exit 1
+fi
 dest="$out/BIOPUNK-$version-debug.apk"
 cp -f -- "$source_apk" "$dest"
 if [[ ! -s "$dest" ]] || ! cmp -s -- "$source_apk" "$dest"; then
   echo "ERRORE: esportazione APK non riuscita: $dest" >&2; exit 1
 fi
-printf '\nAPK COMPILATO, COPIATO E VERIFICATO:\n'
+printf '\nAPK %s COMPILATO, COPIATO E VERIFICATO (gioco incluso):\n' "$version"
 ls -lh -- "$dest"
 printf '\nPercorso: %s\n' "$dest"
