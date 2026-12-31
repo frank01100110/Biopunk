@@ -95,7 +95,7 @@ public final class MainActivity extends Activity {
         game.evaluateJavascript(
             "(function(){if(typeof mode==='undefined'||mode==='menu')return true;"
             + "if(mode==='play'||mode==='pause'){pause();return false;}"
-            + "if(mode==='end'||mode==='meta'){menu();return false;}return false;})()",
+            + "if(mode==='end'||mode==='meta'||mode==='editor'||mode==='archive'){menu();return false;}return false;})()",
             new ValueCallback<String>() {
                 @Override public void onReceiveValue(String value) {
                     if ("true".equals(value)) finish();

@@ -1,6 +1,6 @@
 # BIOPUNK — Oltre la membrana
 
-Action roguelike originale per Android, versione 0.1.0. 
+Action roguelike originale per Android, versione 0.2.0. 
 Dungeon procedurale, DNA, mutazioni, combattimento in tempo reale, progressione persistente e boss.
 
 ## Build su Termux
@@ -14,7 +14,7 @@ cd Biopunk
 bash build-termux.sh
 ```
 
-L'APK viene esportato in Download come **BIOPUNK-0.1.0-debug.apk**.
+L'APK viene esportato in Download come **BIOPUNK-0.2.0-debug.apk**.
 Se la cartella Download non è accessibile, esegui prima `termux-setup-storage` e concedi l'accesso.
 
 Per aggiornare il progetto:
@@ -34,3 +34,15 @@ L'app include il motore Canvas/JavaScript all'interno di una WebView Android iso
 node tests/game-smoke.js
 ```
 Il test usa DOM/Canvas simulati e non sostituisce un test su un dispositivo Android reale.
+
+## Novità 0.2.0 — Laboratorio genetico
+
+- Editor iniziale con 8 punti DNA, 3 morfologie corporee, 6 pigmentazioni e 8 categorie di organi.
+- Seleziona un organo e aggiungilo/rimuovilo; tocca l'anteprima o usa le frecce per ruotarlo. Simmetria e dimensione sono estetiche, le quantità e la forma influenzano le statistiche.
+- Le 13 mutazioni durante la run modificano visibilmente l'anatomia e hanno un'anteprima nella schermata di scelta.
+- 5 simbiosi anatomiche: combinazioni di mutazioni generano organi speciali e bonus aggiuntivi.
+- Archivio locale delle ultime 24 creature evolute (anche sconfitte o ritirate); riutilizza il genoma iniziale, senza ereditare i potenziamenti della run.
+- Varianti anatomiche di nemici (corazza, velocità e spine), con statistiche differenziate.
+- Compatibile con i salvataggi della versione precedente; stesso applicationId e firma debug standard.
+
+I test simulati verificano il budget genetico, le statistiche, 100 genomi casuali, la presenza e la stratificazione di tutte le mutazioni e il riutilizzo dall'archivio.
