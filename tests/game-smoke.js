@@ -39,3 +39,9 @@ assert.equal(ev('run.p.leech'),2);assert.equal(ev('run.p.synergies.length'),1);a
 assert(ev('visualGenome(run.p).some(a=>a.type==="hemofang")'));
 ev('paintOrganism(ctx,run.p,1)');
 console.log('PASS: anatomical symbiosis grant once and append a dedicated organ.');
+
+// Zoom changes the camera only, survives orientation changes, and clamps to safe limits.
+ev('start(emptyGenome());setZoom(2.5)');assert.equal(ev('zoomFactor'),2.5);assert.equal(ev('profile.cameraZoom'),2.5);assert.equal(ev('zoom/baseZoom'),2.5);
+ev('setZoom(20)');assert.equal(ev('zoomFactor'),2.5);ev('setZoom(.01)');assert.equal(ev('zoomFactor'),.6);ev('setZoom(1);resize()');assert.equal(ev('zoomFactor'),1);
+ev('cameraTouchDown({pointerType:"touch",pointerId:1,clientX:0,clientY:0});cameraTouchDown({pointerType:"touch",pointerId:2,clientX:100,clientY:0});cameraTouchMove({pointerId:2,clientX:200,clientY:0})');assert.equal(ev('zoomFactor'),2);ev('cameraTouchEnd({pointerId:2});cameraTouchEnd({pointerId:1})');assert.equal(ev('profile.cameraZoom'),2);assert.equal(ev('cameraPointers.size'),0);
+console.log('PASS: camera zoom bounds, save, resize and two-finger pinch.');

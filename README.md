@@ -1,6 +1,6 @@
 # BIOPUNK — Oltre la membrana
 
-Action roguelike originale per Android, versione 0.2.2. 
+Action roguelike originale per Android, versione 0.2.3. 
 Dungeon procedurale, DNA, mutazioni, combattimento in tempo reale, progressione persistente e boss.
 
 ## Build locale (Termux)
@@ -22,7 +22,7 @@ git switch --detach origin/main &&
 bash ./gradlew --daemon --build-cache -Pandroid.aapt2FromMavenOverride="$PREFIX/bin/aapt2" -PapkExportDir="$HOME/storage/downloads" :app:exportDebugApk
 ```
 
-Output: **BIOPUNK-0.2.2-debug.apk** direttamente in Download.
+Output: **BIOPUNK-0.2.3-debug.apk** direttamente in Download.
 Il task verifica il contenuto dell'APK e la copia. Firma debug standard, package invariato.
 
 ## Test del motore
@@ -47,3 +47,7 @@ I test simulati verificano il budget genetico, le statistiche, 100 genomi casual
 ## Correzione 0.2.1
 
 L'APK esportato viene verificato confrontando il contenuto di `assets/index.html` con il sorgente. Per ricompilare da zero usa `bash ./gradlew --no-build-cache --rerun-tasks -Pandroid.aapt2FromMavenOverride=$PREFIX/bin/aapt2 -PapkExportDir=$HOME/storage/downloads :app:clean :app:exportDebugApk`. La WebView usa un URL versionato e disattiva la cache HTTP senza cancellare i progressi.
+
+## Novità 0.2.3
+
+Zoom della telecamera dal 60% al 250% del valore predefinito: pinch su canvas, pulsanti +/−, rotellina, tasti +/− e 0 per il reset. La preferenza resta salvata tra le run; HUD e minimappa non cambiano dimensione.
