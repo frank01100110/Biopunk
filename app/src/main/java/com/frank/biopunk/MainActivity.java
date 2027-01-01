@@ -2,6 +2,7 @@ package com.frank.biopunk;
 
 import android.app.Activity;
 import android.os.Bundle;
+import android.os.Build;
 import android.graphics.Color;
 import android.view.View;
 import android.view.WindowManager;
@@ -18,6 +19,7 @@ import java.util.Collections;
 public final class MainActivity extends Activity {
     private static final String GAME_URL = "https://app.biopunk.invalid/index.html";
     private WebView game;
+    private boolean backPending;
 
     private String gameVersion() {
         try {
@@ -73,6 +75,7 @@ public final class MainActivity extends Activity {
         });
         setContentView(game);
         game.loadUrl(gameUrl);
+        if (Build.VERSION.SDK_INT >= 33) Api33Back.register(this);
     }
 
     private void immersive() {
@@ -104,15 +107,28 @@ public final class MainActivity extends Activity {
         immersive();
     }
 
+    // Android 13+ gesture / navigation button, and legacy back on older devices.
+    private static final class Api33Back {
+        static void register(MainActivity activity) {
+            activity.getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, activity::dispatchBack);
+        }
+    }
+
     @Override public void onBackPressed() {
-        if (game == null) { super.onBackPressed(); return; }
+        dispatchBack();
+    }
+
+    private void dispatchBack() {
+        if (game == null) { finish(); return; }
+        if (backPending || isFinishing()) return;
+        backPending = true;
         game.evaluateJavascript(
-            "(function(){if(typeof mode==='undefined'||mode==='menu')return true;"
-            + "if(mode==='play'||mode==='pause'){pause();return false;}"
-            + "if(mode==='end'||mode==='meta'||mode==='editor'||mode==='archive'){menu();return false;}return false;})()",
+            "(function(){return typeof window.biopunkBack==='function' ? window.biopunkBack() : false;})()",
             new ValueCallback<String>() {
                 @Override public void onReceiveValue(String value) {
-                    if ("true".equals(value)) finish();
+                    backPending = false;
+                    if ("true".equals(value) && !isFinishing()) finish();
                 }
             });
     }

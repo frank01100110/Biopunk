@@ -1,6 +1,6 @@
 # BIOPUNK — Oltre la membrana
 
-Action roguelike originale per Android, versione 1.1.0. 
+Action roguelike originale per Android, versione 1.1.1. 
 Ecosistema procedurale continuo, sviluppo anatomico a prerequisiti, combattimento in tempo reale e salvataggi locali.
 
 ## Build locale (Termux)
@@ -22,7 +22,7 @@ git switch --detach origin/main &&
 bash ./gradlew --daemon --build-cache -Pandroid.aapt2FromMavenOverride="$PREFIX/bin/aapt2" -PapkExportDir="$HOME/storage/downloads" :app:exportDebugApk
 ```
 
-Output: **BIOPUNK-1.1.0-debug.apk** direttamente in Download.
+Output: **BIOPUNK-1.1.1-debug.apk** direttamente in Download.
 Il task verifica il contenuto dell'APK e la copia. Firma debug standard, package invariato.
 
 ## Test del motore
@@ -31,6 +31,11 @@ Il task verifica il contenuto dell'APK e la copia. Firma debug standard, package
 node tests/game-smoke.js
 ```
 Il test usa DOM/Canvas simulati e non sostituisce un test su un dispositivo Android reale.
+
+## Correzione 1.1.1 — Navigazione Android
+
+- Tasto/gesto Indietro Android nativo e Escape collegati al navigatore unico: grafo, Atlante (dettaglio → griglia), editor, archivio, impostazioni, salvataggi, sandbox e pausa. Uscita dall’app soltanto dal menu principale.
+- Il canvas del grafo rimane nel proprio pannello; intestazione Indietro fissa durante lo scorrimento. Salvataggi 1.1.0 compatibili.
 
 ## Novità 1.1.0 — Morfogenesi
 - Atlante a sei sezioni: Anatomia, Fisiologia, Genetica, Tassonomia, Ecologia, Etologia; schede uniche con griglia e sottocategorie.
