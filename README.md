@@ -1,6 +1,6 @@
 # BIOPUNK — Oltre la membrana
 
-Action roguelike originale per Android, versione 0.5.1. 
+Action roguelike originale per Android, versione 0.6.0. 
 Dungeon procedurale, DNA, mutazioni, combattimento in tempo reale, progressione persistente e boss.
 
 ## Build locale (Termux)
@@ -22,7 +22,7 @@ git switch --detach origin/main &&
 bash ./gradlew --daemon --build-cache -Pandroid.aapt2FromMavenOverride="$PREFIX/bin/aapt2" -PapkExportDir="$HOME/storage/downloads" :app:exportDebugApk
 ```
 
-Output: **BIOPUNK-0.5.1-debug.apk** direttamente in Download.
+Output: **BIOPUNK-0.6.0-debug.apk** direttamente in Download.
 Il task verifica il contenuto dell'APK e la copia. Firma debug standard, package invariato.
 
 ## Test del motore
@@ -89,3 +89,11 @@ Test automatici DOM/Canvas: 60 mappe con popolazioni e coordinate valide, transi
 ## 0.5.1 — Hotfix movimento
 
 Risolta la collisione che poteva impedire qualsiasi movimento dopo una crescita anatomica vicino a un ostacolo. Le collisioni circolari ora considerano il raggio dell'organismo, espellono automaticamente dalle sovrapposizioni e consentono scorrimento tangenziale. Il joystick e la cattura dei puntatori vengono azzerati correttamente dopo una mutazione, pausa o camera evolutiva. Test di regressione per crescita, sovrapposizione, bordo della mappa e ripresa del joystick superati; verifica su Android reale ancora necessaria.
+
+## 0.6.0 — Morfogenesi, Atlante e Sandbox
+
+- Editor drag and drop accessibile dopo ogni mutazione e nelle camere evolutive. Organi appena acquisiti nella riserva; trascinali sulla superficie della creatura, ruotali e ridimensionali con due dita o trascinali fuori per riporli. Simmetria facoltativa, maniglie per lunghezza/larghezza, fino a cinque segmenti dalle fasi pluricellulari; appendici locomotorie articolate posizionabili individualmente. Anche la cellula iniziale può essere deformata.
+- Posizione, orientamento, dimensione e distanza degli organi offensivi influenzano le origini dei proiettili, portata e settore di attacco. Armi/abilità nella riserva non utilizzabili. Forma, arti installati, dimensioni e segmenti influenzano mobilità, resistenza, metabolismo e collisioni; i bonus cellulari passivi già acquisiti rimangono. Gli innesti sono vincolati alla superficie del corpo, non è uno sculpting libero.
+- Atlante biologico completo consultabile dal menu: 54 voci (18 armi, 13 mutazioni, 6 corpi, 10 locomozioni, 5 simbiosi, 2 abilità), 13 organismi e 7 habitat. Ricerca e anteprime animate, dati e prerequisiti; anteprime degli habitat stilizzate.
+- Sandbox separata dai progressi: installa le mutazioni senza requisiti, genera specie, carica biomi, popola/svuota l'habitat, libera nutrienti e ripristina integrità/energia. Nessun DNA permanente o archivio viene accreditato.
+- Test con DOM/Canvas simulati: trascinamento dalla riserva, rimozione, maniglie, rotazione e pinch, simmetria, direzione d'attacco, tutti gli elementi dell'atlante, isolamento della sandbox e regressioni del gioco. Compilazione APK, ergonomia touch e rendering su dispositivo reale da verificare.
