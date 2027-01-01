@@ -111,3 +111,21 @@ ev('menu();wireAtlas();openAtlas();$("atlas-food").onclick()');assert.equal(elem
 elements.get('atlas-gallery').children[0].onclick();assert(ev('atlasSpeciesDetail&&atlasSelected==="filament"'));ev('drawAtlas(5)');
 elements.get('atlas-test').onclick();assert(ev('mode==="play"&&run.sandbox&&run.flora.some(q=>q.type==="filament")'));
 console.log('PASS: six living food classes, renewable biomass, anatomical diet, guarded/carrying brood, eaten eggs cannot hatch, food gallery and sandbox.');
+
+// Sensor mounting, angular detection, passive/active signals and documented gallery.
+ev('menu();start();run.map.obstacles=[];run.p.angle=0;run.p.stage=6;run.p.sensors={};run.p.x=run.map.root.cx;run.p.y=run.map.root.cy;let distant={x:run.p.x+180,y:run.p.y,r:8,type:"ciliate",motion:50};');
+assert.equal(ev('perception(run.p,distant)'),null);
+ev('acquireSensor(run.p,"chemical")');assert.equal(ev('perception(run.p,distant)'),'chemical');
+ev('run.p.sensors={vision:3};let eyes=allParts(run.p).filter(o=>o.type==="sensor");for(let it of eyes)setPart(run.p,it.key,it.a,0,2,false,false)');
+assert.equal(ev('perception(run.p,distant)'),'detail');
+ev('for(let it of eyes)setPart(run.p,it.key,it.a,Math.PI,2,false,false)');assert.notEqual(ev('perception(run.p,distant)'),'detail');
+ev('run.p.sensors={electro:1};run.p.energy=100;let oldShots=run.bullets.length');assert(ev('commandList(run.p).some(c=>c.id==="electro")'));
+assert(ev('electroSense()&&run.p.energy===95&&run.p.electroCd===8&&run.bullets.length===oldShots'));assert(!ev('electroSense()'));
+ev('for(let it of allParts(run.p).filter(o=>o.type==="sensor"))setPart(run.p,it.key,it.a,it.rot,it.s,true,false)');
+assert(!ev('commandList(run.p).some(c=>c.id==="electro")'));
+assert.equal(ev('atlasData("senses").length'),6);assert.equal(ev('atlasData("apparatus").length'),18);
+assert(ev('Object.keys(senseData).every(id=>atlasPhotoCatalog[id]?.src.startsWith("data:image/jpeg;base64,")&&atlasPhotoCatalog[id].license&&atlasPhotoCatalog[id].source)'));
+ev('menu();openAtlas();$("atlas-senses").onclick();drawAtlas(10)');assert.equal(elements.get('atlas-gallery').children.length,6);
+elements.get('atlas-gallery').children[0].onclick();assert(ev('atlasSpeciesDetail&&atlasSelected==="sensor:photo"'));
+elements.get('atlas-test').onclick();assert(ev('run.sandbox&&run.omniscient===false&&run.p.sensors.photo===1'));
+console.log('PASS: sensory anatomy, direction, chemical traces, independent electroreception, offline photo attribution and sensory sandbox.');

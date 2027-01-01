@@ -1,6 +1,6 @@
 # BIOPUNK — Oltre la membrana
 
-Action roguelike originale per Android, versione 0.8.0. 
+Action roguelike originale per Android, versione 0.9.0. 
 Dungeon procedurale, DNA, mutazioni, combattimento in tempo reale, progressione persistente e boss.
 
 ## Build locale (Termux)
@@ -22,7 +22,7 @@ git switch --detach origin/main &&
 bash ./gradlew --daemon --build-cache -Pandroid.aapt2FromMavenOverride="$PREFIX/bin/aapt2" -PapkExportDir="$HOME/storage/downloads" :app:exportDebugApk
 ```
 
-Output: **BIOPUNK-0.8.0-debug.apk** direttamente in Download.
+Output: **BIOPUNK-0.9.0-debug.apk** direttamente in Download.
 Il task verifica il contenuto dell'APK e la copia. Firma debug standard, package invariato.
 
 ## Test del motore
@@ -119,3 +119,9 @@ Riferimenti di progetto: [OpenStax, Adaptive Evolution](https://openstax.org/boo
 - Nuova galleria Nutrimento nell'Atlante, 62 voci nel catalogo mutazioni/apparati/secrezioni, prove Sandbox per alimenti, covate e sostanze. La simulazione mantiene limiti di popolazione per le prestazioni su mobile; tempi e scale restano intenzionalmente stilizzati, non un modello biologico quantitativo.
 
 Riferimenti di progetto: [EPA, phytoplankton](https://www.epa.gov/national-aquatic-resource-surveys/indicators-phytoplankton), [Indiana University, periphyton](https://clp.indiana.edu/lake-insights/periphyton.html), [University of Minnesota, cura della prole nei belostomatidi](https://entomology.umn.edu/giant-water-bug), [Natural History Museum, secrezioni e veleni](https://www.nhm.ac.uk/discover/bite-or-be-bitten.html).
+
+## 0.9.0 — Percezione biologica e atlante documentario
+- Sei famiglie sensoriali con tre ranghi: fotorecezione, chemorecezione, tatto, meccanorecezione, visione ed elettrorecezione. Posizione, rotazione, scala e rimozione dall’editor influenzano la portata e il campo percettivo.
+- Le forme vive non sono automaticamente visibili; segnali chimici diffusi, vibrazioni e campi elettrici non equivalgono a identificazione visiva. Neurale amplifica i sensi montati, non crea un attacco. Elettrolocalizzazione attiva ha consumo e cooldown indipendenti.
+- Minimappa esplorabile, oscuramento periferico, limiti sensoriali per gli organismi non giocanti. In sandbox è possibile alternare percezione biologica e vista libera.
+- Atlante: gallerie Apparati e Sensi, foto documentarie offline da Wikimedia Commons (autore, licenza, fonte e indicazione del ridimensionamento). Le foto rappresentano organismi reali, non necessariamente dettagli anatomici; le schede senza fotografia sono indicate. Le meccaniche sono astrazioni ludiche, non una simulazione biologica quantitativa.
