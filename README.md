@@ -1,6 +1,6 @@
 # BIOPUNK — Oltre la membrana
 
-Action roguelike originale per Android, versione 0.4.0. 
+Action roguelike originale per Android, versione 0.5.0. 
 Dungeon procedurale, DNA, mutazioni, combattimento in tempo reale, progressione persistente e boss.
 
 ## Build locale (Termux)
@@ -22,7 +22,7 @@ git switch --detach origin/main &&
 bash ./gradlew --daemon --build-cache -Pandroid.aapt2FromMavenOverride="$PREFIX/bin/aapt2" -PapkExportDir="$HOME/storage/downloads" :app:exportDebugApk
 ```
 
-Output: **BIOPUNK-0.4.0-debug.apk** direttamente in Download.
+Output: **BIOPUNK-0.5.0-debug.apk** direttamente in Download.
 Il task verifica il contenuto dell'APK e la copia. Firma debug standard, package invariato.
 
 ## Test del motore
@@ -73,3 +73,15 @@ Test automatici: 200 mappe, 48 combinazioni corpo/locomozione, 16 famiglie e ran
 - Dopo aver liberato una sacca nutritiva, la camera evolutiva permette di riposizionare e ridimensionare gli organi acquisiti (estetica). Le modifiche rimangono nel fenotipo archiviato.
 
 Test automatici DOM/Canvas simulati: 200 mappe, percorribilità dei canali, 7 biomi, progressione di tutte le fasi, gesti, pulsanti, combattimento, nucleo finale, camera evolutiva e archivio. Bilanciamento e rendering/compilazione su Android reale da verificare.
+
+## 0.5.0 — Ecosistema continuo
+
+- Una sola mappa organica continua (4800 × 3400 unità nominali), con sette habitat che sfumano l'uno nell'altro. Le zone sono soltanto campi climatici/ecologici: nessuna stanza da ripulire, nessuna ondata, nessun cancello tra biomi.
+- Circa 210 organismi già presenti alla nascita della run. Dodici tipi ispirati a gruppi reali (ameboidi, bacilli, alghe coloniali, ciliati predatori, rotiferi, nematodi, polipi, copepodi, detritivori, parassiti, simbionti e tardigradi) più il boss speculativo.
+- Energia metabolica, ricerca del cibo, predazione interspecifica, fuga, territorialità, migrazione, simbiosi, riproduzione, uova e carcasse che si trasformano in nutrienti. Le uccisioni fra NPC non accreditano DNA diretto al giocatore.
+- Popolazione persistente con simulazione individuale completa vicino alla camera, aggiornamento a intervalli medi e lunghi altrove; griglia spaziale per ricerca delle risorse e soggetti vicini. Non è una simulazione aggregata statistica: ogni individuo rimane presente.
+- Il boss esiste dall'inizio. Nessun ganglio obbligatorio per accedervi. Camere di evoluzione nelle aree nutritive.
+- Due organi primordiali aggiuntivi (18 famiglie totali); chele e appendici specializzate richiedono locomozione articolata, gli organi elettrici richiedono la fase pluricellulare avanzata e un organo neurale. Il protagonista ha energia metabolica e rallenta se scende sotto il 15%.
+- Modelli biologici stilizzati: dimensioni, tempi di riproduzione, dieta e capacità di combattimento sono adattati al gameplay, non una simulazione scientifica quantitativa.
+
+Test automatici DOM/Canvas: 60 mappe con popolazioni e coordinate valide, transizioni prive di spawn, predazione NPC, riproduzione e uova, simulazione autonoma di 60 secondi, LOD, progressione, boss, archivio, comandi e zoom. Prestazioni reali, resa visiva e compilazione APK da verificare su Android.
