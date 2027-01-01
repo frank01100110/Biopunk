@@ -1,6 +1,6 @@
 # BIOPUNK — Oltre la membrana
 
-Action roguelike originale per Android, versione 1.1.2. 
+Action roguelike originale per Android, versione 1.1.3. 
 Ecosistema procedurale continuo, sviluppo anatomico a prerequisiti, combattimento in tempo reale e salvataggi locali.
 
 ## Build locale (Termux)
@@ -22,7 +22,7 @@ git switch --detach origin/main &&
 bash ./gradlew --daemon --build-cache -Pandroid.aapt2FromMavenOverride="$PREFIX/bin/aapt2" -PapkExportDir="$HOME/storage/downloads" :app:exportDebugApk
 ```
 
-Output: **BIOPUNK-1.1.2-debug.apk** direttamente in Download.
+Output: **BIOPUNK-1.1.3-debug.apk** direttamente in Download.
 Il task verifica il contenuto dell'APK e la copia. Firma debug standard, package invariato.
 
 ## Test del motore
@@ -31,6 +31,13 @@ Il task verifica il contenuto dell'APK e la copia. Firma debug standard, package
 node tests/game-smoke.js
 ```
 Il test usa DOM/Canvas simulati e non sostituisce un test su un dispositivo Android reale.
+
+## Correzione 1.1.3 — Fluidità
+
+- Percezione parziale: un unico canvas riutilizzabile a risoluzione ridotta, composizione bilineare e transizione graduale verso il disegno completo; nessun filtro di sfocatura per singola entità.
+- Fondale statico e griglia della minimappa precalcolati per ogni mondo, con cache non serializzate; disegno limitato agli elementi nel rettangolo della telecamera.
+- Aggiornamenti HUD a 10 Hz; elaborazione ecologica degli organismi lontani distribuita per individuo, con tempo accumulato conservato e recupero graduale quando entrano nel livello di simulazione vicino.
+- Nessun cambiamento ai salvataggi, al sistema evolutivo o al numero delle specie. Da verificare la fluidità effettiva sul dispositivo.
 
 ## Correzione 1.1.2 — Percezione e orientamento evolutivo
 
