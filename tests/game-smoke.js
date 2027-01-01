@@ -189,3 +189,19 @@ assert(!/ctx\.filter='blur/.test(code));
 ev('start();let distantGroup=run.enemies.filter(e=>hyp(e.x-run.p.x,e.y-run.p.y)>2000);run.time+=.016;populationTick(.016)');assert(ev('distantGroup.length>10&&new Set(distantGroup.map(e=>e.ecoDue)).size>10'));
 ev('let perfDistant=evaluateDistant();function evaluateDistant(){return run.enemies.find(e=>e.ecoTier===2&&!e.dead)};let elapsedStart=perfDistant.age+perfDistant.stepDt;perfDistant.nextBreed=run.time+100;for(let i=0;i<120;i++){run.time+=.016;populationTick(.016)}');assert(ev('perfDistant.dead||Math.abs(perfDistant.age+perfDistant.stepDt-elapsedStart-1.92)<.02'));
 console.log('PASS: shared perception compositing, immutable map caching, camera culling, staggered ecological work and conserved simulation time.');
+
+// Evolution gallery, objective and non-destructive comparison.
+ev('menu();start();run.time=74;run.p.biomass=125;run.p.geneDNA=59;run.p.energy=96;openEvolution(null,"run")');
+assert(ev('evoView==="list"&&evoListTab==="ready"&&evoCards.length>0&&evoCards.every(q=>evoReady(run.p,q.node))'));
+assert(elements.get('evo-graph-view').classList.contains('hidden'));
+ev('renderEvoScreen(1);openEvoDetail("base:colony")');
+assert(ev('evoView==="detail"&&evoPreview!==run.p&&evoPreview.stage===2&&run.p.stage===1&&run.p.biomass===125&&evoRank(run.p,"base:colony")===0'));
+ev('openEvoGraph("base:colony");renderEvoScreen(2)');assert(ev('evoView==="graph"'));back();assert(ev('evoView==="detail"'));back();assert(ev('evoView==="list"'));back();assert(ev('mode==="play"'));
+ev('openEvolution(null,"run");openEvoDetail("weapon:mandible");setEvolutionGoal("weapon:mandible")');
+assert(ev('goalFor(run.p).id==="weapon:mandible"&&!goalFor(run.p).done'));
+assert(ev('objectivePlan(run.p,"weapon:mandible").at(-1).id==="weapon:mandible"&&objectivePlan(run.p,"weapon:mandible").some(q=>q.id==="base:oral")'));
+assert(ev('run.p.stage===1&&evoRank(run.p,"weapon:mandible")===0'));
+back();assert(!elements.get('evo-goal').classList.contains('hidden'));
+ev('evoListTab="all";$("evo-list-search").value="Mandibole";renderEvoCards()');assert(ev('evoCards.length>0&&evoCards.every(q=>q.node.title.toLowerCase().includes("mandibole")||q.node.desc.toLowerCase().includes("mandibole"))'));
+ev('saveRunSlot("2");menu();loadRunSlot("2")');assert(ev('goalFor(run.p).id==="weapon:mandible"'));
+console.log('PASS: visual gallery, research, hierarchical navigation, non-destructive previews, guided objective and persisted goal.');
