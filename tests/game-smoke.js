@@ -37,3 +37,14 @@ m('gestureStart({pointerId:2,clientX:950,clientY:400});gestureMove({pointerId:2,
 m('run.p.unlockPulse=true;run.time=1;gestureStart({pointerId:2,clientX:950,clientY:400});gestureEnd({pointerId:2});run.time=1.2;gestureStart({pointerId:2,clientX:950,clientY:400});gestureEnd({pointerId:2})');assert(m('run.p.pulseCd')>0);
 m('cameraTouchDown({pointerType:"touch",pointerId:3,clientX:100,clientY:400});cameraTouchDown({pointerType:"touch",pointerId:4,clientX:200,clientY:400});cameraTouchMove({pointerId:4,clientX:300,clientY:400})');assert.equal(m('zoomFactor'),2);assert(!m('fireHeld'));
 console.log('PASS: classic default, optional gestures, swipe, double tap, pinch and zoom.');
+
+// Regression: player grows while grazing an obstacle; old four-point movement deadlocked.
+ev('start();let o={x:run.p.x+80,y:run.p.y,r:50,biome:"bacterial"};run.map.obstacles=[o];run.p.x=o.x-o.r-10;run.p.y=o.y;run.p.r=12');
+assert(ev('valid(run.p.x,run.p.y,collisionRadius(run.p))'));
+ev('run.p.r=29');assert(!ev('valid(run.p.x,run.p.y,collisionRadius(run.p))'));ev('move(run.p,-5,0)');assert(ev('valid(run.p.x,run.p.y,collisionRadius(run.p))'));assert(ev('run.p.x<o.x-o.r-21'));
+ev('run.p.x=o.x;run.p.y=o.y;move(run.p,0,0)');assert(ev('valid(run.p.x,run.p.y,collisionRadius(run.p))'));
+ev('run.p.x=run.map.bounds.x-2;run.p.y=WORLD_H/2;recoverPosition(run.p)');assert(ev('valid(run.p.x,run.p.y,collisionRadius(run.p))'));
+ev('run.p.x=o.x-o.r-18;run.p.y=o.y;run.p.r=12;run.p.stage=2;run.p.evolved=2;gain(run.p.next);chooseUpgrade()');elements.get('choices').children[0].onclick();assert(ev('valid(run.p.x,run.p.y,collisionRadius(run.p))'));ev('let beforeMove=run.p.x;move(run.p,-15,0)');assert(ev('run.p.x<beforeMove'));
+console.log('PASS: collision after growth, exact center penetration, world edge recovery and evolution selection.');
+m('profile.controlMode="classic";start();classicStickDown({pointerId:6,clientX:110,clientY:61});');assert(m('stick.x')>.8);m('gain(run.p.next);chooseUpgrade()');assert.equal(m('stickId'),null);assert.equal(m('stick.x'),0);elements.get('choices').children[0].onclick();m('classicStickDown({pointerId:7,clientX:115,clientY:61});');assert(m('stick.x')>.9);m('classicStickEnd({pointerId:6})');assert(m('stick.x')>.9);m('classicStickEnd({pointerId:7})');assert.equal(m('stick.x'),0);
+console.log('PASS: joystick captured again after evolution; late end event cannot reset new touch.');

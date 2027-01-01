@@ -1,6 +1,6 @@
 # BIOPUNK — Oltre la membrana
 
-Action roguelike originale per Android, versione 0.5.0. 
+Action roguelike originale per Android, versione 0.5.1. 
 Dungeon procedurale, DNA, mutazioni, combattimento in tempo reale, progressione persistente e boss.
 
 ## Build locale (Termux)
@@ -22,7 +22,7 @@ git switch --detach origin/main &&
 bash ./gradlew --daemon --build-cache -Pandroid.aapt2FromMavenOverride="$PREFIX/bin/aapt2" -PapkExportDir="$HOME/storage/downloads" :app:exportDebugApk
 ```
 
-Output: **BIOPUNK-0.5.0-debug.apk** direttamente in Download.
+Output: **BIOPUNK-0.5.1-debug.apk** direttamente in Download.
 Il task verifica il contenuto dell'APK e la copia. Firma debug standard, package invariato.
 
 ## Test del motore
@@ -85,3 +85,7 @@ Test automatici DOM/Canvas simulati: 200 mappe, percorribilità dei canali, 7 bi
 - Modelli biologici stilizzati: dimensioni, tempi di riproduzione, dieta e capacità di combattimento sono adattati al gameplay, non una simulazione scientifica quantitativa.
 
 Test automatici DOM/Canvas: 60 mappe con popolazioni e coordinate valide, transizioni prive di spawn, predazione NPC, riproduzione e uova, simulazione autonoma di 60 secondi, LOD, progressione, boss, archivio, comandi e zoom. Prestazioni reali, resa visiva e compilazione APK da verificare su Android.
+
+## 0.5.1 — Hotfix movimento
+
+Risolta la collisione che poteva impedire qualsiasi movimento dopo una crescita anatomica vicino a un ostacolo. Le collisioni circolari ora considerano il raggio dell'organismo, espellono automaticamente dalle sovrapposizioni e consentono scorrimento tangenziale. Il joystick e la cattura dei puntatori vengono azzerati correttamente dopo una mutazione, pausa o camera evolutiva. Test di regressione per crescita, sovrapposizione, bordo della mappa e ripresa del joystick superati; verifica su Android reale ancora necessaria.
