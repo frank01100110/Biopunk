@@ -1,7 +1,7 @@
 # BIOPUNK — Oltre la membrana
 
-Action roguelike originale per Android, versione 1.0.0. 
-Dungeon procedurale, DNA, mutazioni, combattimento in tempo reale, progressione persistente e boss.
+Action roguelike originale per Android, versione 1.1.0. 
+Ecosistema procedurale continuo, sviluppo anatomico a prerequisiti, combattimento in tempo reale e salvataggi locali.
 
 ## Build locale (Termux)
 
@@ -22,7 +22,7 @@ git switch --detach origin/main &&
 bash ./gradlew --daemon --build-cache -Pandroid.aapt2FromMavenOverride="$PREFIX/bin/aapt2" -PapkExportDir="$HOME/storage/downloads" :app:exportDebugApk
 ```
 
-Output: **BIOPUNK-1.0.0-debug.apk** direttamente in Download.
+Output: **BIOPUNK-1.1.0-debug.apk** direttamente in Download.
 Il task verifica il contenuto dell'APK e la copia. Firma debug standard, package invariato.
 
 ## Test del motore
@@ -31,6 +31,15 @@ Il task verifica il contenuto dell'APK e la copia. Firma debug standard, package
 node tests/game-smoke.js
 ```
 Il test usa DOM/Canvas simulati e non sostituisce un test su un dispositivo Android reale.
+
+## Novità 1.1.0 — Morfogenesi
+- Atlante a sei sezioni: Anatomia, Fisiologia, Genetica, Tassonomia, Ecologia, Etologia; schede uniche con griglia e sottocategorie.
+- Il menu separa Gioca, Carica, Atlante e Impostazioni. Sandbox nell’Atlante; archivio genetico nei salvataggi.
+- Tre slot manuali e uno automatico (ogni 30 secondi e al passaggio in pausa/background). Salvataggio locale dell’intero ecosistema, incluse relazioni fra organismi, uova, risorse, regioni, anatomia e stato della run. La sandbox non sovrascrive i salvataggi.
+- Niente XP e selezione casuale di tre bonus: biomassa, DNA, energia, tempi di maturazione e prerequisiti anatomici. Sviluppo soltanto nelle camere di morfogenesi, con una camera iniziale. Il grafo navigabile per ciascun tratto è consultabile anche dall’Atlante.
+- Percorsi alternativi di sostegno: cuticola rigida o mineralizzazione. Mandibole richiedono apparato orale, tessuti contrattili e sostegno. Le specializzazioni di forza, portata e rapidità hanno costi e conseguenze anatomiche.
+- Innesti modulari sugli apparati esistenti: trascina alla punta o usa la selezione del genitore. Protezione da cicli, posizione condivisa fra rendering e combattimento, costi di leva, massa ed energia. Sgancia per ritornare alla membrana.
+- Rimangono le 40 specie reali, i sette habitat, la simulazione delle popolazioni e i comandi opzionali gestuali. La progressione accelerata del giocatore è una finzione ludica ispirata alla biologia, non una simulazione filogenetica; la discendenza resta simulata negli NPC.
 
 ## Novità 0.2.0 — Laboratorio genetico
 

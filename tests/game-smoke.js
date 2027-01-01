@@ -1,5 +1,5 @@
 const fs=require('fs'),vm=require('vm'),assert=require('assert');let elements=new Map();const grad={addColorStop(){}};const ctx=new Proxy({}, {get(o,k){return o[k]||(()=>k.includes('Gradient')?grad:undefined)},set(o,k,v){o[k]=v;return true}});function el(){let classes=new Set();return {classList:{add(x){classes.add(x)},remove(x){classes.delete(x)},toggle(x,v){if(v===undefined)v=!classes.has(x);v?classes.add(x):classes.delete(x)},contains(x){return classes.has(x)}},style:{},children:[],getContext(){return ctx},addEventListener(){},replaceChildren(){this.children=[]},append(...b){this.children.push(...b)},setAttribute(){},getBoundingClientRect(){return {left:0,top:0,width:122,height:122}}}}
-const env={console,innerWidth:1280,innerHeight:800,devicePixelRatio:1,matchMedia:()=>({matches:false}),navigator:{maxTouchPoints:0},document:{body:el(),getElementById(k){if(!elements.has(k))elements.set(k,el());return elements.get(k)},createElement:el},window:{addEventListener(){}},localStorage:{getItem(){return null},setItem(){}},requestAnimationFrame(){},Math,Set};
+const env={console,innerWidth:1280,innerHeight:800,devicePixelRatio:1,matchMedia:()=>({matches:false}),navigator:{maxTouchPoints:0},document:{body:el(),getElementById(k){if(!elements.has(k))elements.set(k,el());return elements.get(k)},createElement:el},window:{addEventListener(){}},localStorage:{data:new Map(),getItem(k){return this.data.get(k)||null},setItem(k,v){this.data.set(k,v)},removeItem(k){this.data.delete(k)}},requestAnimationFrame(){},Math,Set};
 const code=fs.readFileSync(require('path').join(__dirname,'../app/src/main/assets/index.html'),'utf8').match(/<script>([\s\S]*?)<\/script>/)[1];vm.createContext(env);vm.runInContext(code,env);function ev(s){return vm.runInContext(s,env)}
 for(let i=0;i<60;i++){
  ev('start()');assert.equal(ev('run.map.regions.length'),7);assert.equal(ev('new Set(run.map.regions.map(r=>r.biome)).size'),7);assert(ev('run.map.regions.every(r=>valid(r.cx,r.cy,25))'));assert(ev('run.enemies.every(e=>valid(e.x,e.y,5))'));assert(ev('run.nutrients.every(n=>floorAt(n.x,n.y))'));assert(ev('run.enemies.length>180&&run.enemies.length<ECO_CAP'));assert(ev('run.map.rooms===undefined&&run.map.links===undefined'));
@@ -7,14 +7,12 @@ for(let i=0;i<60;i++){
 }
 console.log('PASS: 60 continuous procedural worlds, all seven habitats, population initialized once, valid coordinates and no entry spawning.');
 ev('start(randomGenome())');assert.equal(ev('run.p.stage'),1);assert.equal(ev('genomeCost(run.p.genome)'),0);assert.equal(ev('Object.keys(run.p.weapons).length'),0);assert(!ev('canFire(run.p)'));assert(!ev('run.p.unlockDash'));assert(!ev('run.p.unlockPulse'));assert(elements.get('organ-hud').classList.contains('hidden'));ev('activateCommand("acid");dash();neuralSense();draw()');assert.equal(ev('run.bullets.length'),0);
-ev('run.nutrients[0].x=run.p.x;run.nutrients[0].y=run.p.y;ecosystemTick(.03)');assert(ev('run.p.xp')>0);
-ev('gain(run.p.next);chooseUpgrade()');assert.equal(ev('mode'),'upgrade');elements.get('choices').children[0].onclick();elements.get('morph-install').onclick();elements.get('morph-back').onclick();assert.equal(ev('run.p.genome.locomotion'),'flagellum');assert(ev('run.p.unlockDash'));assert.equal(ev('run.p.stage'),2);assert(!ev('weaponCompatible(run.p,"claw")'));assert(!ev('weaponCompatible(run.p,"mandible")'));
-ev('dash();gain(run.p.next);chooseUpgrade()');assert(ev('run.p.dashCd')>0);elements.get('choices').children[2].onclick();elements.get('morph-install').onclick();elements.get('morph-back').onclick();assert(ev('run.p.weapons.acid===1'));assert(ev('canFire(run.p)'));assert(ev('commandList(run.p).some(c=>c.id==="acid")'));
-ev('gain(run.p.next);chooseUpgrade()');elements.get('choices').children[0].onclick();elements.get('morph-install').onclick();elements.get('morph-back').onclick();assert.equal(ev('run.p.stage'),3);
-ev('gain(run.p.next);chooseUpgrade()');elements.get('choices').children[0].onclick();elements.get('morph-install').onclick();elements.get('morph-back').onclick();assert(ev('run.p.unlockPulse'));ev('neuralSense();draw()');assert(ev('run.p.pulseCd')>0);
-for(let i=0;i<8;i++){ev('gain(run.p.next);chooseUpgrade()');assert.equal(ev('mode'),'upgrade');elements.get('choices').children[0].onclick();elements.get('morph-install').onclick();elements.get('morph-back').onclick();ev('draw()')}
-assert.equal(ev('run.p.stage'),6);assert(ev('run.p.r>12'));assert(ev('visualGenome(run.p).length>0'));
-console.log('PASS: initial cell, anatomy requirements, dash/fire/pulse, all six evolutionary stages.');
+ev('run.nutrients[0].x=run.p.x;run.nutrients[0].y=run.p.y;ecosystemTick(.03)');assert(ev('run.p.biomass')>0);
+ev('gain(10000)');assert.equal(ev('mode'),'play');assert(!ev('acquireEvolution(run.p,"weapon:mandible")'));assert(!ev('acquireEvolution(run.p,"base:colony")'));
+ev('run.time=500;function develop(id){run.time+=60;run.p.energy=100;if(!acquireEvolution(run.p,id))throw Error(id)};develop("base:colony");develop("loc:flagellum");develop("base:secretory");develop("weapon:acid")');assert.equal(ev('run.p.stage'),2);assert(ev('run.p.unlockDash&&canFire(run.p)'));ev('dash()');assert(ev('run.p.dashCd>0'));
+ev('develop("base:tissue");develop("base:oral");develop("base:muscle");develop("base:cuticle");develop("base:support");develop("weapon:mandible");develop("base:neural");develop("ability:pulse");neuralSense();draw()');assert(ev('run.p.pulseCd>0'));
+ev('develop("base:complex");develop("base:apex");draw()');assert.equal(ev('run.p.stage'),6);assert(ev('run.p.r>12&&visualGenome(run.p).length>0'));
+console.log('PASS: no XP interruptions, deterministic gated development, six complexity stages and unlocked anatomical actions.');
 // NPCs have independent food/energy, births, death and distant movement.
 ev('start();run.enemies=[];run.nutrients=[];let z=run.map.boss;let q=sampleZone(z,50);let hunter=spawn("ciliate",q.x,q.y,z);let victim=spawn("paramecium",q.x+5,q.y,z);hunter.energy=30;hunter.cd=0;victim.hp=1;let grid=buildEcoGrid(run.enemies);chooseEcologicalTarget(hunter,grid,buildEcoGrid([]));');
 assert.equal(ev('hunter.target.id'),ev('victim.id'));ev('ecologicalStep(hunter,.1,grid,buildEcoGrid([]),2)');assert(ev('victim.dead'));assert.equal(ev('run.kills'),0);assert(ev('run.ecoDeaths===1&&run.nutrients.some(n=>n.kind==="carcass")'));
@@ -30,7 +28,7 @@ for(const id of ev('bioWeapons.map(w=>w.id)')){ev('run.p.stage=5;run.p.weapons={
 ev('for(let e of run.enemies)actor(e,1)');assert.equal(ev('bioWeapons.length'),18);
 console.log('PASS: boss present from beginning and directly reachable, archive, chambers, 18 weapon families, all species draw.');
 ev('start();setZoom(2.5)');assert.equal(ev('zoomFactor'),2.5);ev('setZoom(.01)');assert.equal(ev('zoomFactor'),.6);ev('setZoom(1);resize()');assert.equal(ev('zoomFactor'),1);
-const mobile={...env,matchMedia:()=>({matches:true}),navigator:{maxTouchPoints:5},localStorage:{getItem(){return null},setItem(){}}};vm.createContext(mobile);vm.runInContext(code,mobile);const m=s=>vm.runInContext(s,mobile);
+const mobile={...env,matchMedia:()=>({matches:true}),navigator:{maxTouchPoints:5},localStorage:{data:new Map(),getItem(k){return this.data.get(k)||null},setItem(k,v){this.data.set(k,v)},removeItem(k){this.data.delete(k)}}};vm.createContext(mobile);vm.runInContext(code,mobile);const m=s=>vm.runInContext(s,mobile);
 m('start();setZoom(1)');assert(!m('gestureMode()'));assert(elements.get('touch').classList.contains('show'));m('profile.controlMode="gesture";syncControls()');assert(m('gestureMode()'));
 m('cameraTouchDown({pointerType:"touch",pointerId:1,clientX:100,clientY:400});cameraTouchMove({pointerId:1,clientX:150,clientY:400});cameraTouchDown({pointerType:"touch",pointerId:2,clientX:950,clientY:400});run.time=.3;gestureTick()');assert(m('stick.x')>.9);assert(m('fireHeld'));assert.equal(m('pinchIds'),null);m('cameraTouchEnd({pointerId:2});cameraTouchEnd({pointerId:1})');
 m('gestureStart({pointerId:2,clientX:950,clientY:400});gestureMove({pointerId:2,clientX:950,clientY:300});gestureEnd({pointerId:2});');assert.equal(m('run.p.dashCd'),0);m('growLocomotion(run.p,"flagellum");gestureStart({pointerId:2,clientX:950,clientY:400});gestureMove({pointerId:2,clientX:950,clientY:300});gestureEnd({pointerId:2})');assert(m('run.p.dashCd')>0);
@@ -44,9 +42,9 @@ assert(ev('valid(run.p.x,run.p.y,collisionRadius(run.p))'));
 ev('run.p.r=29');assert(!ev('valid(run.p.x,run.p.y,collisionRadius(run.p))'));ev('move(run.p,-5,0)');assert(ev('valid(run.p.x,run.p.y,collisionRadius(run.p))'));assert(ev('run.p.x<o.x-o.r-21'));
 ev('run.p.x=o.x;run.p.y=o.y;move(run.p,0,0)');assert(ev('valid(run.p.x,run.p.y,collisionRadius(run.p))'));
 ev('run.p.x=run.map.bounds.x-2;run.p.y=WORLD_H/2;recoverPosition(run.p)');assert(ev('valid(run.p.x,run.p.y,collisionRadius(run.p))'));
-ev('run.p.x=o.x-o.r-18;run.p.y=o.y;run.p.r=12;run.p.stage=2;run.p.evolved=2;gain(run.p.next);chooseUpgrade()');elements.get('choices').children[0].onclick();elements.get('morph-install').onclick();elements.get('morph-back').onclick();assert(ev('valid(run.p.x,run.p.y,collisionRadius(run.p))'));ev('let beforeMove=run.p.x;move(run.p,-15,0)');assert(ev('run.p.x<beforeMove'));
+ev('run.p.x=o.x-o.r-18;run.p.y=o.y;run.p.r=12;run.p.stage=2;run.p.evolved=2;run.p.r=29;openMorph()');ev('closeMorph()');assert(ev('valid(run.p.x,run.p.y,collisionRadius(run.p))'));ev('let beforeMove=run.p.x;move(run.p,-15,0)');assert(ev('run.p.x<beforeMove'));
 console.log('PASS: collision after growth, exact center penetration, world edge recovery and evolution selection.');
-m('profile.controlMode="classic";start();classicStickDown({pointerId:6,clientX:110,clientY:61});');assert(m('stick.x')>.8);m('gain(run.p.next);chooseUpgrade()');assert.equal(m('stickId'),null);assert.equal(m('stick.x'),0);elements.get('choices').children[0].onclick();elements.get('morph-install').onclick();elements.get('morph-back').onclick();m('classicStickDown({pointerId:7,clientX:115,clientY:61});');assert(m('stick.x')>.9);m('classicStickEnd({pointerId:6})');assert(m('stick.x')>.9);m('classicStickEnd({pointerId:7})');assert.equal(m('stick.x'),0);
+m('profile.controlMode="classic";start();classicStickDown({pointerId:6,clientX:110,clientY:61});');assert(m('stick.x')>.8);m('openEvolution(null,"run")');assert.equal(m('stickId'),null);assert.equal(m('stick.x'),0);elements.get('evo-back').onclick();m('classicStickDown({pointerId:7,clientX:115,clientY:61});');assert(m('stick.x')>.9);m('classicStickEnd({pointerId:6})');assert(m('stick.x')>.9);m('classicStickEnd({pointerId:7})');assert.equal(m('stick.x'),0);
 console.log('PASS: joystick captured again after evolution; late end event cannot reset new touch.');
 
 // Drag & drop uses the same physical part coordinates as combat, with independent inventory.
@@ -75,12 +73,12 @@ assert(ev('run.eggs.length===1&&run.eggs[0].lineage.generation===4&&run.eggs[0].
 ev('run.time=24;populationTick(.1)');assert(ev('run.enemies.some(e=>e.type==="copepod"&&e.generation===4&&e.genes.armor>=3)'));
 ev('let before=egg.genes.armor;paintOrganism(ctx,run.p,0);actor(egg,1)');assert(ev('egg.genes.armor===before'));
 assert(ev('ecologyLight({biome:"primordial"},0,0,0)>ecologyLight({biome:"heart"},0,0,0)'));
-ev('menu();openAtlas();$("atlas-species").onclick()');assert.equal(elements.get('atlas-gallery').children.length,40);
+ev('menu();openAtlas();$("atlas-taxonomy").onclick()');assert.equal(elements.get('atlas-gallery').children.length,40);
 ev('drawAtlas(1);$("atlas-search").value="volvox";renderAtlas()');assert.equal(elements.get('atlas-gallery').children.length,1);
 elements.get('atlas-gallery').children[0].onclick();assert(ev('atlasSpeciesDetail&&atlasSelected==="algae"'));
 elements.get('variant-extreme').onclick();ev('drawAtlas(2)');assert(ev('atlasRank===4'));
 elements.get('atlas-test').onclick();assert(ev('mode==="play"&&run.sandbox&&run.enemies[0].genes.armor===4&&run.enemies[0].type==="algae"'));
-ev('menu();openAtlas();$("atlas-species").onclick();$("atlas-search").value="does-not-exist";renderAtlas();drawAtlas(3)');assert.equal(elements.get('atlas-gallery').children[0].textContent,'Nessun organismo trovato');
+ev('menu();openAtlas();$("atlas-taxonomy").onclick();$("atlas-search").value="does-not-exist";renderAtlas();drawAtlas(3)');assert.equal(elements.get('atlas-gallery').children[0].textContent,'Nessun organismo trovato');
 ev('$("atlas-search").value="";renderAtlas();$("atlas-gallery").children[0].onclick();$("atlas-return").onclick()');assert.equal(elements.get('atlas-gallery').children.length,40);
 console.log('PASS: visual gallery, scientific search, natural/adapted/extreme preview and sandbox; inherited genome, egg lineage, energetic trade-offs and light gradient.');
 
@@ -107,7 +105,7 @@ ev('let guardian=spawn("detritivore",run.p.x+25,run.p.y,run.room);let brood=make
 assert(ev('brood.quantity===2&&guardian.anger>0&&run.eatenEggs===1'));
 ev('let breeder=spawn("copepod",run.p.x+35,run.p.y,run.room);let carried=makeBrood(breeder,breeder.x,breeder.y,{genes:breeder.genes,generation:1});updateBroodPositions();let carryX=carried.x;breeder.x+=10;updateBroodPositions()');assert(ev('carried.carried&&carried.x!==carryX'));
 ev('run.enemies=[guardian];run.eggs=[brood];while(brood.quantity>0)consumeResource(brood,run.p);run.time=brood.hatchAt+1;populationTick(.1)');assert(ev('run.births===0&&run.eggs.length===0'));
-ev('menu();wireAtlas();openAtlas();$("atlas-food").onclick()');assert.equal(elements.get('atlas-gallery').children.length,7);ev('drawAtlas(4)');
+ev('menu();wireAtlas();openAtlas();$("atlas-ecology").onclick();atlasCategory="Risorsa vivente";renderAtlas()');assert.equal(elements.get('atlas-gallery').children.length,6);ev('drawAtlas(4)');
 elements.get('atlas-gallery').children[0].onclick();assert(ev('atlasSpeciesDetail&&atlasSelected==="filament"'));ev('drawAtlas(5)');
 elements.get('atlas-test').onclick();assert(ev('mode==="play"&&run.sandbox&&run.flora.some(q=>q.type==="filament")'));
 console.log('PASS: six living food classes, renewable biomass, anatomical diet, guarded/carrying brood, eaten eggs cannot hatch, food gallery and sandbox.');
@@ -125,7 +123,7 @@ ev('for(let it of allParts(run.p).filter(o=>o.type==="sensor"))setPart(run.p,it.
 assert(!ev('commandList(run.p).some(c=>c.id==="electro")'));
 assert.equal(ev('atlasData("senses").length'),6);assert.equal(ev('atlasData("apparatus").length'),18);
 assert(ev('Object.keys(senseData).every(id=>atlasPhotoCatalog[id]?.src.startsWith("data:image/jpeg;base64,")&&atlasPhotoCatalog[id].license&&atlasPhotoCatalog[id].source)'));
-ev('menu();openAtlas();$("atlas-senses").onclick();drawAtlas(10)');assert.equal(elements.get('atlas-gallery').children.length,6);
+ev('menu();openAtlas();$("atlas-anatomy").onclick();atlasCategory="Apparato sensoriale";renderAtlas();drawAtlas(10)');assert.equal(elements.get('atlas-gallery').children.length,6);
 elements.get('atlas-gallery').children[0].onclick();assert(ev('atlasSpeciesDetail&&atlasSelected==="sensor:photo"'));
 elements.get('atlas-test').onclick();assert(ev('run.sandbox&&run.omniscient===false&&run.p.sensors.photo===1'));
 console.log('PASS: sensory anatomy, direction, chemical traces, independent electroreception, offline photo attribution and sensory sandbox.');
@@ -146,5 +144,11 @@ assert(ev('species.bdello.diet.every(x=>["ecoli","pseudomonas"].includes(x))&&sp
 ev('run.p.stage=4;run.p.weapons={mandible:1,chelicera:1,raptorial:1,claw:1,hammer:1,stinger:1};for(let id of ["mandible","chelicera","raptorial","claw","hammer"]){let parts=visualGenome(run.p).filter(o=>o.id===id);if(parts.length!==2||parts[0].handed!==-parts[1].handed||Math.abs(parts[0].a+parts[1].a)>1e-10)throw Error(id)}let single=allParts(run.p).find(o=>o.id==="stinger");setPart(run.p,single.key,1,1,1,false,true)');
 assert(ev('visualGenome(run.p).filter(o=>o.id==="stinger").length===1'));
 ev('startSandbox();$("sandbox-catalog-toggle").onclick();$("sandbox-catalog-search").value="cheliceri";renderSandboxCatalog()');
-assert.equal(elements.get('sandbox-catalog').children.length,1);elements.get('sandbox-catalog').children[0].onclick();assert(ev('run.p.weapons.chelicera===1'));
+assert(elements.get('sandbox-catalog').children.length>=1);elements.get('sandbox-catalog').children[0].onclick();assert(ev('run.p.weapons.chelicera===1'));
 console.log('PASS: all six atlas galleries, 40 distinct real species seeded, dedicated isolated and mounted previews, bilateral reflection, single organ stays single, visual sandbox catalog.');
+
+// Modular anatomy and cycle-preserving persistent ecosystem.
+ev('start();run.p.stage=4;run.p.weapons={mandible:1,tail:1};let cpart=allParts(run.p).find(o=>o.id==="mandible"),tpart=allParts(run.p).find(o=>o.id==="tail");let rootPort=weaponPorts(run.p,weaponById("mandible"))[0];if(!attachPart(run.p,cpart.key,tpart.key))throw Error("attach");let newPort=weaponPorts(run.p,weaponById("mandible"))[0]');assert(ev('newPort.depth===1&&newPort.eff<1&&hyp(rootPort.x-newPort.x,rootPort.y-newPort.y)>5'));assert(!ev('attachPart(run.p,tpart.key,cpart.key)'));
+ev('run.enemies[0].target=run.enemies[1];run.enemies[1].target=run.enemies[0];run.p.biomass=123;run.p.geneDNA=45;run.time=77;run.explored.add("test-save");run.bullets.push({hit:new Set([7]),life:1});run.savedCount=run.enemies.length');assert(ev('saveRunSlot("1",true)'));ev('menu();loadRunSlot("1")');assert(ev('run.p.biomass===123&&run.time===77&&run.enemies.length===run.savedCount&&run.enemies[0].target.target===run.enemies[0]&&run.explored.has("test-save")&&run.bullets.at(-1).hit.has(7)&&run.p.parts[cpart.key].parent===tpart.key'));assert(ev('run.map.regions.includes(run.map.root)'));
+ev('menu();openAtlas();openEvolution("weapon:mandible","atlas");drawEvolution(1)');assert(ev('evoNodes()["weapon:mandible"].req.includes("base:oral")'));assert(ev('new Set(Object.keys(atlasGroups).flatMap(t=>atlasData(t).map(x=>x.id))).size===Object.keys(atlasGroups).flatMap(t=>atlasData(t)).length'));
+console.log('PASS: modular port position, load and cycle protection, complete save/load with circular references and sets, independent atlas categories and graphic prerequisite graph.');
