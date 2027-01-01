@@ -26,7 +26,7 @@ tasks.register('exportDebugApk') {
             throw new GradleException("Compiled APK not found: " + apk)
         }
         def gameSource = file('src/main/assets/index.html')
-        if (!gameSource.getText('UTF-8').contains("Roguelike action · v" + buildVersion)) {
+        if (!gameSource.getText('UTF-8').contains('class="tiny home-version">v' + buildVersion + '</div>')) {
             throw new GradleException("Game version does not match Gradle: " + buildVersion)
         }
         new java.util.zip.ZipFile(apk).withCloseable { packaged ->
