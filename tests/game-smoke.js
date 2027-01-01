@@ -6,12 +6,12 @@ for(let i=0;i<60;i++){
  ev('run.testIds=run.enemies.map(e=>e.id).join(",");for(let z of run.map.regions)enterRegion(z)');assert(ev('run.enemies.map(e=>e.id).join(",")===run.testIds'));
 }
 console.log('PASS: 60 continuous procedural worlds, all seven habitats, population initialized once, valid coordinates and no entry spawning.');
-ev('start(randomGenome())');assert.equal(ev('run.p.stage'),1);assert.equal(ev('genomeCost(run.p.genome)'),0);assert.equal(ev('Object.keys(run.p.weapons).length'),0);assert(!ev('canFire(run.p)'));assert(!ev('run.p.unlockDash'));assert(!ev('run.p.unlockPulse'));assert(elements.get('fire').classList.contains('hidden'));ev('shoot();dash();pulse();draw()');assert.equal(ev('run.bullets.length'),0);
+ev('start(randomGenome())');assert.equal(ev('run.p.stage'),1);assert.equal(ev('genomeCost(run.p.genome)'),0);assert.equal(ev('Object.keys(run.p.weapons).length'),0);assert(!ev('canFire(run.p)'));assert(!ev('run.p.unlockDash'));assert(!ev('run.p.unlockPulse'));assert(elements.get('organ-hud').classList.contains('hidden'));ev('activateCommand("acid");dash();neuralSense();draw()');assert.equal(ev('run.bullets.length'),0);
 ev('run.nutrients[0].x=run.p.x;run.nutrients[0].y=run.p.y;ecosystemTick(.03)');assert(ev('run.p.xp')>0);
 ev('gain(run.p.next);chooseUpgrade()');assert.equal(ev('mode'),'upgrade');elements.get('choices').children[0].onclick();elements.get('morph-install').onclick();elements.get('morph-back').onclick();assert.equal(ev('run.p.genome.locomotion'),'flagellum');assert(ev('run.p.unlockDash'));assert.equal(ev('run.p.stage'),2);assert(!ev('weaponCompatible(run.p,"claw")'));assert(!ev('weaponCompatible(run.p,"mandible")'));
-ev('dash();gain(run.p.next);chooseUpgrade()');assert(ev('run.p.dashCd')>0);elements.get('choices').children[2].onclick();elements.get('morph-install').onclick();elements.get('morph-back').onclick();assert(ev('run.p.weapons.acid===1'));assert(ev('canFire(run.p)'));assert(!elements.get('fire').classList.contains('hidden'));
+ev('dash();gain(run.p.next);chooseUpgrade()');assert(ev('run.p.dashCd')>0);elements.get('choices').children[2].onclick();elements.get('morph-install').onclick();elements.get('morph-back').onclick();assert(ev('run.p.weapons.acid===1'));assert(ev('canFire(run.p)'));assert(ev('commandList(run.p).some(c=>c.id==="acid")'));
 ev('gain(run.p.next);chooseUpgrade()');elements.get('choices').children[0].onclick();elements.get('morph-install').onclick();elements.get('morph-back').onclick();assert.equal(ev('run.p.stage'),3);
-ev('gain(run.p.next);chooseUpgrade()');elements.get('choices').children[0].onclick();elements.get('morph-install').onclick();elements.get('morph-back').onclick();assert(ev('run.p.unlockPulse'));ev('pulse();draw()');assert(ev('run.p.pulseCd')>0);
+ev('gain(run.p.next);chooseUpgrade()');elements.get('choices').children[0].onclick();elements.get('morph-install').onclick();elements.get('morph-back').onclick();assert(ev('run.p.unlockPulse'));ev('neuralSense();draw()');assert(ev('run.p.pulseCd')>0);
 for(let i=0;i<8;i++){ev('gain(run.p.next);chooseUpgrade()');assert.equal(ev('mode'),'upgrade');elements.get('choices').children[0].onclick();elements.get('morph-install').onclick();elements.get('morph-back').onclick();ev('draw()')}
 assert.equal(ev('run.p.stage'),6);assert(ev('run.p.r>12'));assert(ev('visualGenome(run.p).length>0'));
 console.log('PASS: initial cell, anatomy requirements, dash/fire/pulse, all six evolutionary stages.');
@@ -20,10 +20,10 @@ ev('start();run.enemies=[];run.nutrients=[];let z=run.map.boss;let q=sampleZone(
 assert.equal(ev('hunter.target.id'),ev('victim.id'));ev('ecologicalStep(hunter,.1,grid,buildEcoGrid([]),2)');assert(ev('victim.dead'));assert.equal(ev('run.kills'),0);assert(ev('run.ecoDeaths===1&&run.nutrients.some(n=>n.kind==="carcass")'));
 ev('let childParent=spawn("algae",q.x+50,q.y,z);childParent.energy=100;childParent.nextBreed=0;childParent.budAt=.1;run.time=10;ecologicalStep(childParent,.1,buildEcoGrid(run.enemies),buildEcoGrid(run.nutrients),2)');assert(ev('run.births===1'));assert(ev('run.enemies.some(e=>!e.mature&&e.type==="algae")'));assert(ev('childParent.energy<80'));
 ev('start();let far=run.enemies.find(e=>e.type==="rotifer"&&hyp(e.x-run.p.x,e.y-run.p.y)>2000),oldAge=far.age;for(let i=0;i<100;i++){run.time+=.033;populationTick(.033)}');assert(ev('far.age>oldAge'));assert(ev('run.tiers.every(n=>n>0)'));assert(ev('run.enemies.length<=ECO_CAP'));
-ev('start();let eggParent=run.enemies.find(e=>e.type==="copepod");eggParent.energy=100;eggParent.nextBreed=0;eggParent.budAt=.1;run.time=10;ecologicalStep(eggParent,.1,buildEcoGrid(run.enemies),buildEcoGrid(run.nutrients),2)');assert(ev('run.eggs.length===1'));ev('run.time=20;populationTick(.1)');assert(ev('run.eggs.length===0&&run.births>=1'));
+ev('start();let eggParent=run.enemies.find(e=>e.type==="copepod");eggParent.energy=100;eggParent.nextBreed=0;eggParent.budAt=.1;run.time=10;ecologicalStep(eggParent,.1,buildEcoGrid(run.enemies),buildEcoGrid(run.nutrients),2)');assert(ev('run.eggs.length===1'));ev('run.time=24;populationTick(.1)');assert(ev('run.eggs.length===0&&run.births>=1'));
 ev('start();run.p.inv=1000;for(let i=0;i<600;i++){run.time+=.1;populationTick(.1)}');assert(ev('run.enemies.length>100&&run.enemies.length<=ECO_CAP'));assert(ev('run.births>0'));assert(ev('run.ecoDeaths>0'));assert(ev('run.enemies.every(e=>Number.isFinite(e.x)&&Number.isFinite(e.hp))'));
 console.log('PASS: independent predation, decomposition, gestation, eggs, offspring, three simulation distances and one minute of autonomous ecology.');
-ev('start();run.p.stage=4;run.p.weapons={acid:1};run.p.x=run.boss.x-100;run.p.y=run.boss.y;run.p.angle=0;enterRegion(run.map.boss);run.p.weaponCd={};updateWeapons(.1,true);draw()');assert(ev('run.bullets.some(b=>b.friend)'));ev('hurt(run.boss,999999);for(let i=0;i<65&&mode==="play";i++){run.p.inv=100;update(.03)}');assert.equal(ev('mode'),'end');assert(elements.get('modalcontent').innerHTML.includes('COLONIA DISTRUTTA'));
+ev('start();run.p.stage=4;run.p.weapons={acid:1};run.p.x=run.boss.x-100;run.p.y=run.boss.y;run.p.angle=0;enterRegion(run.map.boss);run.p.weaponCd={};attackApparatus("acid");draw()');assert(ev('run.bullets.some(b=>b.friend)'));ev('hurt(run.boss,999999);for(let i=0;i<65&&mode==="play";i++){run.p.inv=100;update(.03)}');assert.equal(ev('mode'),'end');assert(elements.get('modalcontent').innerHTML.includes('COLONIA DISTRUTTA'));
 ev('openArchive();renderGeneticUI(1.5)');assert.equal(ev('profile.archive[0].stage'),4);ev('openEditor(profile.archive[0].genome)');assert.equal(ev('genomeCost(editorGenome)'),0);
 ev('start();run.p.stage=3;run.p.weapons={mandible:1};let n=run.map.nurseries[0];run.p.x=n.x;run.p.y=n.y;updateHUD()');elements.get('morph-open').onclick();assert.equal(ev('mode'),'morph');elements.get('morph-right').onclick();assert(ev('run.p.parts["weapon:mandible:0"].rot')>.1);ev('renderGeneticUI(1)');elements.get('morph-back').onclick();assert.equal(ev('mode'),'play');
 for(const id of ev('bioWeapons.map(w=>w.id)')){ev('run.p.stage=5;run.p.weapons={};run.p.weapons['+JSON.stringify(id)+']=1;paintOrganism(ctx,run.p,1);weaponLevelUp(run.p,'+JSON.stringify(id)+');weaponLevelUp(run.p,'+JSON.stringify(id)+');paintOrganism(ctx,run.p,1)');assert.equal(ev('run.p.weapons['+JSON.stringify(id)+']'),3)}
@@ -34,7 +34,7 @@ const mobile={...env,matchMedia:()=>({matches:true}),navigator:{maxTouchPoints:5
 m('start();setZoom(1)');assert(!m('gestureMode()'));assert(elements.get('touch').classList.contains('show'));m('profile.controlMode="gesture";syncControls()');assert(m('gestureMode()'));
 m('cameraTouchDown({pointerType:"touch",pointerId:1,clientX:100,clientY:400});cameraTouchMove({pointerId:1,clientX:150,clientY:400});cameraTouchDown({pointerType:"touch",pointerId:2,clientX:950,clientY:400});run.time=.3;gestureTick()');assert(m('stick.x')>.9);assert(m('fireHeld'));assert.equal(m('pinchIds'),null);m('cameraTouchEnd({pointerId:2});cameraTouchEnd({pointerId:1})');
 m('gestureStart({pointerId:2,clientX:950,clientY:400});gestureMove({pointerId:2,clientX:950,clientY:300});gestureEnd({pointerId:2});');assert.equal(m('run.p.dashCd'),0);m('growLocomotion(run.p,"flagellum");gestureStart({pointerId:2,clientX:950,clientY:400});gestureMove({pointerId:2,clientX:950,clientY:300});gestureEnd({pointerId:2})');assert(m('run.p.dashCd')>0);
-m('run.p.unlockPulse=true;run.time=1;gestureStart({pointerId:2,clientX:950,clientY:400});gestureEnd({pointerId:2});run.time=1.2;gestureStart({pointerId:2,clientX:950,clientY:400});gestureEnd({pointerId:2})');assert(m('run.p.pulseCd')>0);
+m('run.p.unlockPulse=true;run.p.selectedCommand="sense";run.time=1;gestureStart({pointerId:2,clientX:950,clientY:400});gestureEnd({pointerId:2});run.time=1.2;gestureStart({pointerId:2,clientX:950,clientY:400});gestureEnd({pointerId:2})');assert(m('run.p.pulseCd')>0);
 m('cameraTouchDown({pointerType:"touch",pointerId:3,clientX:100,clientY:400});cameraTouchDown({pointerType:"touch",pointerId:4,clientX:200,clientY:400});cameraTouchMove({pointerId:4,clientX:300,clientY:400})');assert.equal(m('zoomFactor'),2);assert(!m('fireHeld'));
 console.log('PASS: classic default, optional gestures, swipe, double tap, pinch and zoom.');
 
@@ -56,10 +56,10 @@ ev('let oldShape=shapeOf(run.p).length;let handle=morphHandles(run.p)[0];morphDo
 ev('run.p.angle=0;run.enemies=[];let rear=spawn("ciliate",run.p.x-65,run.p.y,run.room),front=spawn("ciliate",run.p.x+65,run.p.y,run.room);let chosen=portTarget(run.p,weaponById("acid"),1,true)');assert.equal(ev('chosen.e.id'),ev('rear.id'));ev('setPart(run.p,part.key,0,0,1,false,false);chosen=portTarget(run.p,weaponById("acid"),1,true)');assert.equal(ev('chosen.e.id'),ev('front.id'));
 ev('trayDown({pointerId:93,clientX:-15,clientY:-15},part.key);morphMove({pointerId:93,clientX:200,clientY:200});morphEnd({pointerId:93,clientX:200,clientY:200,type:"pointerup"})');assert(!ev('canFire(run.p)'));ev('closeMorph()');
 console.log('PASS: pointer drag from tray to rear, body handles, direction-dependent target, remove to inventory.');
-ev('menu();openAtlas()');assert.equal(ev('atlasData("mutations").length'),54);assert.equal(ev('atlasData("species").length'),13);assert.equal(ev('atlasData("biomes").length'),7);
+ev('menu();openAtlas()');assert.equal(ev('atlasData("mutations").length'),62);assert.equal(ev('atlasData("species").length'),13);assert.equal(ev('atlasData("biomes").length'),7);
 ev('for(let tab of ["mutations","species","biomes"]){atlasTab=tab;renderAtlas();for(let x of atlasEntries){atlasSelected=x.id;drawAtlas(1)}}');
 ev('let oldProfile=JSON.stringify(profile);startSandbox();sandboxInstall("weapon:claw");sandboxInstall("mut:regen");sandboxInstall("body:segmented");sandboxInstall("loc:arachnid");renderGeneticUI(1)');assert(ev('run.sandbox&&run.p.weapons.claw===1&&run.p.mut.regen===1'));assert(ev('allParts(run.p).some(o=>o.type==="locleg")'));elements.get('morph-install').onclick();elements.get('morph-back').onclick();ev('finish(false,true)');assert.equal(ev('mode'),'menu');assert(ev('JSON.stringify(profile)===oldProfile'));
-console.log('PASS: full 54-entry mutation atlas, all 13 species, seven biomes, sandbox isolation and movable legs.');
+console.log('PASS: full 62-entry mutation atlas, all 13 species, seven biomes, sandbox isolation and movable legs.');
 ev('start();run.p.stage=4;run.p.weapons={mandible:1};openMorph();let mand=allParts(run.p).find(o=>o.type==="weapon");morphSym=true;setPart(run.p,mand.key,1,1.2,1.3,false);morphSym=false');assert(ev('allParts(run.p).filter(o=>o.family==="weapon:mandible").some(o=>Math.abs(o.a+1)<.01&&Math.abs(o.rot+1.2)<.01)'));
 ev('let mf=morphFrame($("morph-preview"),run.p),it=allParts(run.p).find(o=>o.key===mand.key),aa=anchorFor(run.p,it.a),mk=visualScale(run.p);let px=mf.cx+(aa.x+Math.cos(it.rot)*10*it.s)*mk*mf.unit,py=mf.cy+(aa.y+Math.sin(it.rot)*10*it.s)*mk*mf.unit;morphDown({pointerId:100,clientX:px,clientY:py});morphDown({pointerId:101,clientX:px+12,clientY:py});morphMove({pointerId:101,clientX:px+18,clientY:py+8});morphEnd({pointerId:101,clientX:px+18,clientY:py+8,type:"pointerup"});morphEnd({pointerId:100,clientX:px,clientY:py,type:"pointerup"})');assert(ev('allParts(run.p).find(o=>o.key===mand.key).s>1.3'));assert(ev('allParts(run.p).find(o=>o.key===mand.key).rot>1.2'));
 console.log('PASS: symmetry and two-pointer rotation/scale.');
@@ -72,7 +72,7 @@ assert(ev('ecoPhenotype("rotifer",{economy:4}).metabolism<ecoPhenotype("rotifer"
 ev('let mutationRolls=[0,0,0];let inherited=offspringGenome(baseGenes,()=>mutationRolls.shift())');assert(ev('inherited.armor===1&&baseGenes.armor===0'));
 ev('start();let egg=spawn("copepod",run.p.x+30,run.p.y,run.room,false,{genes:{armor:4,feeding:2},generation:3});egg.energy=100;egg.budAt=.1;egg.nextBreed=0;run.time=10;ecologicalStep(egg,.1,buildEcoGrid([]),buildEcoGrid([]),0)');
 assert(ev('run.eggs.length===1&&run.eggs[0].lineage.generation===4&&run.eggs[0].lineage.genes.armor>=3&&egg.genes.armor===4'));
-ev('run.time=20;populationTick(.1)');assert(ev('run.enemies.some(e=>e.type==="copepod"&&e.generation===4&&e.genes.armor>=3)'));
+ev('run.time=24;populationTick(.1)');assert(ev('run.enemies.some(e=>e.type==="copepod"&&e.generation===4&&e.genes.armor>=3)'));
 ev('let before=egg.genes.armor;paintOrganism(ctx,run.p,0);actor(egg,1)');assert(ev('egg.genes.armor===before'));
 assert(ev('ecologyLight({biome:"primordial"},0,0,0)>ecologyLight({biome:"heart"},0,0,0)'));
 ev('menu();openAtlas();$("atlas-species").onclick()');assert.equal(elements.get('atlas-gallery').children.length,13);
@@ -83,3 +83,31 @@ elements.get('atlas-test').onclick();assert(ev('mode==="play"&&run.sandbox&&run.
 ev('menu();openAtlas();$("atlas-species").onclick();$("atlas-search").value="does-not-exist";renderAtlas();drawAtlas(3)');assert.equal(elements.get('atlas-gallery').children[0].textContent,'Nessun organismo trovato');
 ev('$("atlas-search").value="";renderAtlas();$("atlas-gallery").children[0].onclick();$("atlas-return").onclick()');assert.equal(elements.get('atlas-gallery').children.length,13);
 console.log('PASS: visual gallery, scientific search, natural/adapted/extreme preview and sandbox; inherited genome, egg lineage, energetic trade-offs and light gradient.');
+
+// Independent active organ commands, actual anatomical mounting, payload effects.
+ev('menu();start();run.p.stage=4;run.p.weapons={acid:1,harpoon:1,mandible:1};run.p.unlockPulse=true;run.enemies=[];refreshCommands()');
+assert(ev('commandList(run.p).filter(c=>weaponById(c.id)).length===3&&commandList(run.p).some(c=>c.id==="sense")'));
+ev('updateWeapons(.1)');assert.equal(ev('run.bullets.length'),0);
+ev('let oldEnergy=run.p.energy;activateCommand("acid")');assert(ev('run.bullets.length>0&&run.bullets.every(b=>b.weapon==="acid"&&b.payload==="corrosive")&&run.p.energy<oldEnergy'));
+assert(ev('run.p.weaponCd.acid>0&&!run.p.weaponCd.harpoon'));let shots=ev('run.bullets.length');ev('activateCommand("acid")');assert.equal(ev('run.bullets.length'),shots);
+ev('acquireSecretion(run.p,"neuro");run.p.payloads.harpoon="neuro";activateCommand("harpoon")');assert(ev('run.bullets.some(b=>b.weapon==="harpoon"&&b.payload==="neuro")'));
+ev('let senseCount=run.bullets.length;neuralSense()');assert(ev('run.p.senseUntil>run.time&&run.bullets.length===senseCount'));
+ev('let sensorPart=allParts(run.p).find(o=>o.id==="neural");setPart(run.p,sensorPart.key,sensorPart.a,sensorPart.rot,sensorPart.s,true,false);run.p.mut.regen=1');assert(!ev('abilityMounted(run.p,"pulse")'));
+ev('let acidParts=allParts(run.p).filter(o=>o.id==="acid");for(let it of acidParts)setPart(run.p,it.key,it.a,it.rot,it.s,true,false);run.p.weaponCd.acid=0');assert(!ev('activateCommand("acid")'));assert(!ev('commandList(run.p).some(c=>c.id==="acid")'));
+ev('let foe=spawn("tardigrade",run.p.x+30,run.p.y,run.room,false,{genes:{armor:2},generation:0});for(let id of ["neuro","cyto","corrosive","adhesive","irritant","repellent","digestive"])weaponHit(foe,.1,"harpoon",1,id)');
+assert(ev('foe.stun>0&&foe.poison>0&&foe.corrosion>0&&foe.adhesive>0&&foe.irritation>0&&foe.repellent>0'));
+console.log('PASS: no default attacks, independent cooldowns/energy, distinct payloads, installed organ requirement, neural sensing without weapon damage.');
+
+// Renewable biomass, species-specific diet, broods with parent response and real lost offspring.
+ev('start();run.p.stage=2;run.p.weapons={};run.nutrients=[];run.flora=[];run.eggs=[];let patch=spawnFood("diatom",run.p.x,run.p.y);');
+assert(!ev('playerCanEat(patch,run.p)'));ev('run.p.weapons.hammer=1');assert(ev('playerCanEat(patch,run.p)'));
+ev('let biomass=patch.biomass;consumeResource(patch,run.p);');assert(ev('patch.biomass<biomass&&!patch.dead'));
+ev('let reduced=patch.biomass;for(let i=0;i<20;i++)updateFlora(.2)');assert(ev('patch.biomass>reduced&&patch.biomass<=patch.capacity'));
+ev('let guardian=spawn("detritivore",run.p.x+25,run.p.y,run.room);let brood=makeBrood(guardian,run.p.x,run.p.y,{genes:guardian.genes,generation:1});run.flora=[];run.p.feedCd=0;nutritionTick(.05)');
+assert(ev('brood.quantity===2&&guardian.anger>0&&run.eatenEggs===1'));
+ev('let breeder=spawn("copepod",run.p.x+35,run.p.y,run.room);let carried=makeBrood(breeder,breeder.x,breeder.y,{genes:breeder.genes,generation:1});updateBroodPositions();let carryX=carried.x;breeder.x+=10;updateBroodPositions()');assert(ev('carried.carried&&carried.x!==carryX'));
+ev('run.enemies=[guardian];run.eggs=[brood];while(brood.quantity>0)consumeResource(brood,run.p);run.time=brood.hatchAt+1;populationTick(.1)');assert(ev('run.births===0&&run.eggs.length===0'));
+ev('menu();wireAtlas();openAtlas();$("atlas-food").onclick()');assert.equal(elements.get('atlas-gallery').children.length,7);ev('drawAtlas(4)');
+elements.get('atlas-gallery').children[0].onclick();assert(ev('atlasSpeciesDetail&&atlasSelected==="filament"'));ev('drawAtlas(5)');
+elements.get('atlas-test').onclick();assert(ev('mode==="play"&&run.sandbox&&run.flora.some(q=>q.type==="filament")'));
+console.log('PASS: six living food classes, renewable biomass, anatomical diet, guarded/carrying brood, eaten eggs cannot hatch, food gallery and sandbox.');

@@ -1,6 +1,6 @@
 # BIOPUNK — Oltre la membrana
 
-Action roguelike originale per Android, versione 0.7.0. 
+Action roguelike originale per Android, versione 0.8.0. 
 Dungeon procedurale, DNA, mutazioni, combattimento in tempo reale, progressione persistente e boss.
 
 ## Build locale (Termux)
@@ -22,7 +22,7 @@ git switch --detach origin/main &&
 bash ./gradlew --daemon --build-cache -Pandroid.aapt2FromMavenOverride="$PREFIX/bin/aapt2" -PapkExportDir="$HOME/storage/downloads" :app:exportDebugApk
 ```
 
-Output: **BIOPUNK-0.7.0-debug.apk** direttamente in Download.
+Output: **BIOPUNK-0.8.0-debug.apk** direttamente in Download.
 Il task verifica il contenuto dell'APK e la copia. Firma debug standard, package invariato.
 
 ## Test del motore
@@ -108,3 +108,14 @@ Risolta la collisione che poteva impedire qualsiasi movimento dopo una crescita 
 - Biologia speculativa: i ritratti sono stilizzazioni, non illustrazioni scientifiche; scale, metabolismo, probabilità di mutazione e tempi riproduttivi sono accelerati o adattati per il gameplay. Non viene simulata la genetica molecolare né la speciazione completa.
 
 Riferimenti di progetto: [OpenStax, Adaptive Evolution](https://openstax.org/books/biology-2e/pages/19-3-adaptive-evolution); [PLOS Biology, Paramecium–Chlorella symbiosis](https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3002563).
+
+## 0.8.0 — Apparati anatomici e rete alimentare
+
+- Rimossi il proiettile generico, l'impulso offensivo generico e gli attacchi corpo a corpo automatici. I 18 apparati offensivi sono attivabili individualmente e solo quando effettivamente montati. Le famiglie con più appendici utilizzano i rispettivi punti di attacco anatomici, direzioni, portata, consumo di energia e ricarica indipendente.
+- Interfaccia organica a membrane colorate, icone disegnate su Canvas, riempimento durante la ricarica, selezione, riordino per famiglia e schede passive per le mutazioni. Compatibile con joystick, comandi gestuali e tastiera: numeri 1–9 attivano l'apparato corrispondente; movimento e orientamento restano invariati. In modalità gestuale, il tocco prolungato e il doppio tocco attivano l'apparato selezionato, lo swipe in alto la propulsione se installata. L'organo neurale rivela organismi e risorse senza ferirli. Fagocitosi per contatto dei piccoli organismi conserva il ruolo alimentare della cellula.
+- Sette sostanze biologiche combinabili con gli apparati compatibili nell'editor: neurotossica, citotossica, corrosiva, adesiva, irritante, digestiva, repellente. Le sostanze native degli apparati acquisiti diventano disponibili per altri apparati compatibili; ulteriori secrezioni sono ottenibili con mutazioni o nella Sandbox.
+- Sei fonti alimentari persistenti con biomassa consumabile e ricrescita: filamenti algali, diatomee, cianobatteri, colonie fotosintetiche, biofilm e micelio. Dieta legata ad anatomia e locomozione; simbiosi fotosintetica acquisibile per ricavare energia dalla luce. Gli NPC sfruttano le risorse secondo il loro ruolo trofico.
+- Covate effettivamente prodotte dagli adulti durante la simulazione, con portatore o nido fisso secondo la specie. Copepodi trasportano le uova; detritivori possono difendere depositi fissi (adattamento creativo ispirato alla custodia della prole negli artropodi). Altre specie depositano uova non sorvegliate. Le uova sono consumabili dal giocatore e da alcuni NPC; il numero di nati diminuisce se la covata viene predatta. I giovani hanno il genotipo ereditario e possono essere assimilati quando sufficientemente piccoli.
+- Nuova galleria Nutrimento nell'Atlante, 62 voci nel catalogo mutazioni/apparati/secrezioni, prove Sandbox per alimenti, covate e sostanze. La simulazione mantiene limiti di popolazione per le prestazioni su mobile; tempi e scale restano intenzionalmente stilizzati, non un modello biologico quantitativo.
+
+Riferimenti di progetto: [EPA, phytoplankton](https://www.epa.gov/national-aquatic-resource-surveys/indicators-phytoplankton), [Indiana University, periphyton](https://clp.indiana.edu/lake-insights/periphyton.html), [University of Minnesota, cura della prole nei belostomatidi](https://entomology.umn.edu/giant-water-bug), [Natural History Museum, secrezioni e veleni](https://www.nhm.ac.uk/discover/bite-or-be-bitten.html).
