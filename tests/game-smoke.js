@@ -63,3 +63,23 @@ console.log('PASS: full 54-entry mutation atlas, all 13 species, seven biomes, s
 ev('start();run.p.stage=4;run.p.weapons={mandible:1};openMorph();let mand=allParts(run.p).find(o=>o.type==="weapon");morphSym=true;setPart(run.p,mand.key,1,1.2,1.3,false);morphSym=false');assert(ev('allParts(run.p).filter(o=>o.family==="weapon:mandible").some(o=>Math.abs(o.a+1)<.01&&Math.abs(o.rot+1.2)<.01)'));
 ev('let mf=morphFrame($("morph-preview"),run.p),it=allParts(run.p).find(o=>o.key===mand.key),aa=anchorFor(run.p,it.a),mk=visualScale(run.p);let px=mf.cx+(aa.x+Math.cos(it.rot)*10*it.s)*mk*mf.unit,py=mf.cy+(aa.y+Math.sin(it.rot)*10*it.s)*mk*mf.unit;morphDown({pointerId:100,clientX:px,clientY:py});morphDown({pointerId:101,clientX:px+12,clientY:py});morphMove({pointerId:101,clientX:px+18,clientY:py+8});morphEnd({pointerId:101,clientX:px+18,clientY:py+8,type:"pointerup"});morphEnd({pointerId:100,clientX:px,clientY:py,type:"pointerup"})');assert(ev('allParts(run.p).find(o=>o.key===mand.key).s>1.3'));assert(ev('allParts(run.p).find(o=>o.key===mand.key).rot>1.2'));
 console.log('PASS: symmetry and two-pointer rotation/scale.');
+
+// Heritable variation and ecological consequences: mutation changes offspring, not adults.
+ev('wireAtlas();let baseGenes=normalizeEcoGenome();let armored=ecoPhenotype("prey",{armor:4}),plain=ecoPhenotype("prey",baseGenes);let swift=ecoPhenotype("copepod",{motility:4}),standard=ecoPhenotype("copepod",baseGenes);');
+assert(ev('armored.hp>plain.hp&&armored.resist<plain.resist&&armored.speed<plain.speed&&armored.metabolism>plain.metabolism'));
+assert(ev('swift.speed>standard.speed&&swift.metabolism>standard.metabolism'));
+assert(ev('ecoPhenotype("rotifer",{economy:4}).metabolism<ecoPhenotype("rotifer",{}).metabolism'));
+ev('let mutationRolls=[0,0,0];let inherited=offspringGenome(baseGenes,()=>mutationRolls.shift())');assert(ev('inherited.armor===1&&baseGenes.armor===0'));
+ev('start();let egg=spawn("copepod",run.p.x+30,run.p.y,run.room,false,{genes:{armor:4,feeding:2},generation:3});egg.energy=100;egg.budAt=.1;egg.nextBreed=0;run.time=10;ecologicalStep(egg,.1,buildEcoGrid([]),buildEcoGrid([]),0)');
+assert(ev('run.eggs.length===1&&run.eggs[0].lineage.generation===4&&run.eggs[0].lineage.genes.armor>=3&&egg.genes.armor===4'));
+ev('run.time=20;populationTick(.1)');assert(ev('run.enemies.some(e=>e.type==="copepod"&&e.generation===4&&e.genes.armor>=3)'));
+ev('let before=egg.genes.armor;paintOrganism(ctx,run.p,0);actor(egg,1)');assert(ev('egg.genes.armor===before'));
+assert(ev('ecologyLight({biome:"primordial"},0,0,0)>ecologyLight({biome:"heart"},0,0,0)'));
+ev('menu();openAtlas();$("atlas-species").onclick()');assert.equal(elements.get('atlas-gallery').children.length,13);
+ev('drawAtlas(1);$("atlas-search").value="volvox";renderAtlas()');assert.equal(elements.get('atlas-gallery').children.length,1);
+elements.get('atlas-gallery').children[0].onclick();assert(ev('atlasSpeciesDetail&&atlasSelected==="algae"'));
+elements.get('variant-extreme').onclick();ev('drawAtlas(2)');assert(ev('atlasRank===4'));
+elements.get('atlas-test').onclick();assert(ev('mode==="play"&&run.sandbox&&run.enemies[0].genes.armor===4&&run.enemies[0].type==="algae"'));
+ev('menu();openAtlas();$("atlas-species").onclick();$("atlas-search").value="does-not-exist";renderAtlas();drawAtlas(3)');assert.equal(elements.get('atlas-gallery').children[0].textContent,'Nessun organismo trovato');
+ev('$("atlas-search").value="";renderAtlas();$("atlas-gallery").children[0].onclick();$("atlas-return").onclick()');assert.equal(elements.get('atlas-gallery').children.length,13);
+console.log('PASS: visual gallery, scientific search, natural/adapted/extreme preview and sandbox; inherited genome, egg lineage, energetic trade-offs and light gradient.');

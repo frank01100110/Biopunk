@@ -1,6 +1,6 @@
 # BIOPUNK — Oltre la membrana
 
-Action roguelike originale per Android, versione 0.6.0. 
+Action roguelike originale per Android, versione 0.7.0. 
 Dungeon procedurale, DNA, mutazioni, combattimento in tempo reale, progressione persistente e boss.
 
 ## Build locale (Termux)
@@ -22,7 +22,7 @@ git switch --detach origin/main &&
 bash ./gradlew --daemon --build-cache -Pandroid.aapt2FromMavenOverride="$PREFIX/bin/aapt2" -PapkExportDir="$HOME/storage/downloads" :app:exportDebugApk
 ```
 
-Output: **BIOPUNK-0.6.0-debug.apk** direttamente in Download.
+Output: **BIOPUNK-0.7.0-debug.apk** direttamente in Download.
 Il task verifica il contenuto dell'APK e la copia. Firma debug standard, package invariato.
 
 ## Test del motore
@@ -97,3 +97,14 @@ Risolta la collisione che poteva impedire qualsiasi movimento dopo una crescita 
 - Atlante biologico completo consultabile dal menu: 54 voci (18 armi, 13 mutazioni, 6 corpi, 10 locomozioni, 5 simbiosi, 2 abilità), 13 organismi e 7 habitat. Ricerca e anteprime animate, dati e prerequisiti; anteprime degli habitat stilizzate.
 - Sandbox separata dai progressi: installa le mutazioni senza requisiti, genera specie, carica biomi, popola/svuota l'habitat, libera nutrienti e ripristina integrità/energia. Nessun DNA permanente o archivio viene accreditato.
 - Test con DOM/Canvas simulati: trascinamento dalla riserva, rimozione, maniglie, rotazione e pinch, simmetria, direzione d'attacco, tutti gli elementi dell'atlante, isolamento della sandbox e regressioni del gioco. Compilazione APK, ergonomia touch e rendering su dispositivo reale da verificare.
+
+## 0.7.0 — Selezione naturale e bestiario visivo
+
+- Bestiario a galleria (due colonne su smartphone e quattro su schermi larghi): tutte le 13 forme di vita hanno un ritratto Canvas animato, ricerca anche per nome scientifico e scheda a tutta larghezza. Il modello naturale, l'habitat di riferimento, l'anatomia e la riproduzione sono distinti dalle statistiche di gioco.
+- Per ciascuna specie non-boss, anteprima Naturale / Adattata / Estrema con gli stessi organi e parametri usati dal motore. Il pulsante Sandbox genera direttamente la forma selezionata. L'Organismo Madre resta dichiaratamente immaginario.
+- Cinque caratteri ereditari con livelli 0–4: protezione, locomozione, apparato alimentare, efficienza, sensori. Le varianti iniziali sono limitate; durante la riproduzione l'algoritmo può mutare casualmente un carattere di un punto (in entrambe le direzioni). Uova e figli conservano il genotipo e il numero di generazione; gli adulti non cambiano genotipo in risposta alle pressioni ambientali.
+- I caratteri modificano l'aspetto e le statistiche: corazze più resistenti ma pesanti, propulsione più costosa, maggiore assimilazione del cibo, rilevamento a distanza e metabolismo. La selezione emerge dalla sopravvivenza e dalle nascite, non da un aumento automatico legato al livello del giocatore.
+- Luce variabile per fotosintesi, idre ancorate, locomozione a scatti dei copepodi, trasferimento di risorse fra simbionti e altri organismi. Il costo energetico del giocatore cresce anche con il rango degli organi montati.
+- Biologia speculativa: i ritratti sono stilizzazioni, non illustrazioni scientifiche; scale, metabolismo, probabilità di mutazione e tempi riproduttivi sono accelerati o adattati per il gameplay. Non viene simulata la genetica molecolare né la speciazione completa.
+
+Riferimenti di progetto: [OpenStax, Adaptive Evolution](https://openstax.org/books/biology-2e/pages/19-3-adaptive-evolution); [PLOS Biology, Paramecium–Chlorella symbiosis](https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3002563).
