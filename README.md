@@ -1,6 +1,6 @@
 # BIOPUNK — Oltre la membrana
 
-Action roguelike originale per Android, versione 0.3.0. 
+Action roguelike originale per Android, versione 0.4.0. 
 Dungeon procedurale, DNA, mutazioni, combattimento in tempo reale, progressione persistente e boss.
 
 ## Build locale (Termux)
@@ -22,7 +22,7 @@ git switch --detach origin/main &&
 bash ./gradlew --daemon --build-cache -Pandroid.aapt2FromMavenOverride="$PREFIX/bin/aapt2" -PapkExportDir="$HOME/storage/downloads" :app:exportDebugApk
 ```
 
-Output: **BIOPUNK-0.3.0-debug.apk** direttamente in Download.
+Output: **BIOPUNK-0.4.0-debug.apk** direttamente in Download.
 Il task verifica il contenuto dell'APK e la copia. Firma debug standard, package invariato.
 
 ## Test del motore
@@ -63,3 +63,13 @@ Zoom della telecamera dal 60% al 250% del valore predefinito: pinch su canvas, p
 - Modalità classica selezionabile dal menu. Progressi precedenti conservati.
 
 Test automatici: 200 mappe, 48 combinazioni corpo/locomozione, 16 famiglie e ranghi, mutazioni, simbiosi, archivio, progressione e gesti simulati. Il comportamento su Android reale va verificato sul dispositivo.
+
+## 0.4.0 — Ecosistemi viventi
+
+- Ogni run riparte da una cellula senza armi: forma iniziale e pigmento sono personalizzabili. Il vecchio archivio resta disponibile, ma non trasferisce organi alla nuova run.
+- Nutrienti, prede assorbibili, sei fasi evolutive e scelte di locomozione, morfologia, organi, adattamenti e simbiosi. La capacità di sparare, lo scatto e l'impulso derivano dalla presenza degli organi, non dal solo livello.
+- Pulsanti touch predefiniti e modalità gestuale opzionale; compaiono solo i comandi utilizzabili. Zoom conservato.
+- Sette biomi in una mappa interconnessa: brodo primordiale, colonia batterica, foresta miceliale, sistema vascolare, necropoli ossea, rete neurale, organismo madre. Membrane poligonali organiche con collisione reale, passaggi curvi, particelle, tessuti specifici, riserve nutritive protette da membrane e piccoli organismi cacciabili da altri predatori.
+- Dopo aver liberato una sacca nutritiva, la camera evolutiva permette di riposizionare e ridimensionare gli organi acquisiti (estetica). Le modifiche rimangono nel fenotipo archiviato.
+
+Test automatici DOM/Canvas simulati: 200 mappe, percorribilità dei canali, 7 biomi, progressione di tutte le fasi, gesti, pulsanti, combattimento, nucleo finale, camera evolutiva e archivio. Bilanciamento e rendering/compilazione su Android reale da verificare.
