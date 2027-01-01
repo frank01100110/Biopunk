@@ -1,6 +1,6 @@
 # BIOPUNK — Oltre la membrana
 
-Action roguelike originale per Android, versione 0.9.0. 
+Action roguelike originale per Android, versione 1.0.0. 
 Dungeon procedurale, DNA, mutazioni, combattimento in tempo reale, progressione persistente e boss.
 
 ## Build locale (Termux)
@@ -22,7 +22,7 @@ git switch --detach origin/main &&
 bash ./gradlew --daemon --build-cache -Pandroid.aapt2FromMavenOverride="$PREFIX/bin/aapt2" -PapkExportDir="$HOME/storage/downloads" :app:exportDebugApk
 ```
 
-Output: **BIOPUNK-0.9.0-debug.apk** direttamente in Download.
+Output: **BIOPUNK-1.0.0-debug.apk** direttamente in Download.
 Il task verifica il contenuto dell'APK e la copia. Firma debug standard, package invariato.
 
 ## Test del motore
@@ -125,3 +125,11 @@ Riferimenti di progetto: [EPA, phytoplankton](https://www.epa.gov/national-aquat
 - Le forme vive non sono automaticamente visibili; segnali chimici diffusi, vibrazioni e campi elettrici non equivalgono a identificazione visiva. Neurale amplifica i sensi montati, non crea un attacco. Elettrolocalizzazione attiva ha consumo e cooldown indipendenti.
 - Minimappa esplorabile, oscuramento periferico, limiti sensoriali per gli organismi non giocanti. In sandbox è possibile alternare percezione biologica e vista libera.
 - Atlante: gallerie Apparati e Sensi, foto documentarie offline da Wikimedia Commons (autore, licenza, fonte e indicazione del ridimensionamento). Le foto rappresentano organismi reali, non necessariamente dettagli anatomici; le schede senza fotografia sono indicate. Le meccaniche sono astrazioni ludiche, non una simulazione biologica quantitativa.
+
+## 1.0.0 — Atlante universale, anatomia speculare e biodiversità
+- Tutte e sei le sezioni dell’Atlante usano gallerie a due colonne con anteprima vettoriale dedicata; la scheda dettaglio è a larghezza intera. Le foto e le illustrazioni scientifiche sono separate dalla grafica di gioco.
+- Apparati isolati o installati su una membrana neutra; secrezioni animate, anteprime di arti, forme corporee, risorse e habitat. Anche le forme iniziali, il vassoio anatomico e il catalogo sandbox usano schede visive.
+- Vera riflessione geometrica delle appendici bilaterali; posizione, orientamento, scala e animazioni coerenti. La simmetria dell’editor è disattivabile e non duplica organi singoli.
+- 40 specie reali nel bestiario, con nomenclatura binomiale, forme procedurali dedicate e ruoli trofici. Il boss resta un parossismo fantascientifico ispirato all’idra, non una specie reale catalogata.
+- Nuovi organismi distribuiti nella popolazione iniziale senza aumentare massicciamente il numero di agenti. Fototassi, filtrazione, forme sessili, nuoto a scatti, predazione di batteri e ciliati e riproduzione ereditabile. Dimensioni, tempi, biomi e interazioni sono compressi/astratti per il gioco, non una simulazione biologica quantitativa.
+- Fotorecezione: la fotografia microscopica di Euglena gracilis e lo schema anatomico sono mostrati separatamente, con attribuzioni distinte.
