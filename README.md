@@ -1,6 +1,6 @@
 # BIOPUNK — Oltre la membrana
 
-Action roguelike originale per Android, versione 1.5.0. 
+Action roguelike originale per Android, versione 1.6.0. 
 Ecosistema procedurale continuo, sviluppo anatomico a prerequisiti, combattimento in tempo reale e salvataggi locali.
 
 ## Build locale (Termux)
@@ -22,7 +22,7 @@ git switch --detach origin/main &&
 bash ./gradlew --daemon --build-cache -Pandroid.aapt2FromMavenOverride="$PREFIX/bin/aapt2" -PapkExportDir="$HOME/storage/downloads" :app:exportDebugApk
 ```
 
-Output: **BIOPUNK-1.5.0-debug.apk** direttamente in Download.
+Output: **BIOPUNK-1.6.0-debug.apk** direttamente in Download.
 Il task verifica il contenuto dell'APK e la copia. Firma debug standard, package invariato.
 
 ## Test del motore
@@ -31,6 +31,13 @@ Il task verifica il contenuto dell'APK e la copia. Firma debug standard, package
 node tests/game-smoke.js
 ```
 Il test usa DOM/Canvas simulati e non sostituisce un test su un dispositivo Android reale.
+
+## Novità 1.6.0 — Mappa evolutiva
+
+- Evoluzione apre un unico diagramma. Trascina per esplorare, usa due dita per lo zoom oppure tocca Panoramica e poi una regione.
+- Tocca un nodo per vedere nella stessa schermata effetto, costo, requisiti e sviluppi successivi. Le linee tratteggiate indicano prerequisiti alternativi.
+- Imposta obiettivo conserva il traguardo nella partita. Prossimo centra la tappa consigliata. Il tempo di maturazione avanza solo in gioco.
+- Sviluppa nella camera per innestare l’apparato e tornare alla partita. Indietro chiude la mappa in un passaggio. Dall’Atlante la stessa mappa è consultabile senza spendere risorse.
 
 ## Novità 1.5.0 — Guida alla crescita
 
