@@ -197,16 +197,22 @@ ev('let mapCanvas=$("evo-canvas");mapCanvas.getBoundingClientRect=()=>({width:36
 assert(ev('run.p.biomass===125&&run.p.stage===1&&run.p.geneDNA===59'));
 ev('evoFit();drawEvolution(5);let region16=regionLabels.find(l=>l.id.startsWith("weapon:")||l.id.startsWith("base:"));mapTap(region16.cx,region16.cy);if(evoSelected!==region16.id)throw Error("region");regionLabels=[];evoFit();let pin=network["weapon:mandible"];mapTap(evoCam.x+pin.x*evoCam.z,evoCam.y+pin.y*evoCam.z)');
 assert(ev('evoSelected==="weapon:mandible"&&evoCam.z>.8&&route.has("base:oral")&&route.has("base:mineral")&&route.has("base:cuticle")&&neighbors.has("mod:mandible:force")'));
-ev('$("evo-objective").onclick();$("evo-step").onclick()');
-assert(ev('goalFor(run.p).id==="weapon:mandible"&&evoSelected==="base:colony"'));
+// The map keeps rank and availability independent; connections are local to the selected lineage.
+ev('selectNode("base:colony");let local161=visibleMapLinks(mapCanvas.getBoundingClientRect());let all161=evoLinks.length');
+assert(ev('local161.length>0&&local161.length<all161&&local161.every(([a,b])=>a===evoSelected||b===evoSelected||route.has(a)&&route.has(b))'));
+assert(ev('local161.every(([a,b])=>[a,b].every(id=>{let q=network[id],r=mapCanvas.getBoundingClientRect(),{x,y,z}=evoCam;return q.x*z+x>=-31*z&&q.x*z+x<=r.width+31*z&&q.y*z+y>=-31*z&&q.y*z+y<=r.height+31*z}))'));
+assert(ev('mapNodeState(run.p,evoNodes()["base:cell"]).acquired&&mapNodeState(run.p,evoNodes()["base:cell"]).complete&&mapNodeState(run.p,evoNodes()["base:colony"]).ready&&!mapNodeState(run.p,evoNodes()["weapon:mandible"]).ready'));
+ev('selectNode("base:cell")');assert(elements.get('map-kind').textContent.includes('Acquisito'));assert(elements.get('map-actions').classList.contains('hidden'));
+ev('selectNode("base:colony")');assert(!elements.get('map-actions').classList.contains('hidden'));
 returns('evolution','play');
-ev('saveRunSlot("2");menu();loadRunSlot("2");openEvolution(null,"run")');
-assert(ev('goalFor(run.p).id==="weapon:mandible"&&evoSelected==="base:colony"'));
-ev('selectNode("mod:mandible:force");$("evo-objective").onclick()');
-assert(ev('goalFor(run.p).id==="mod:mandible:force"&&route.has("base:neural")&&route.has("weapon:mandible")'));
+ev('run.p.evoObjective={id:"weapon:mandible",rank:1};saveRunSlot("2");menu();loadRunSlot("2");openEvolution(null,"run")');assert(ev('evoSelected==="base:colony"'));
+ev('run.p.weapons.mandible=1;run.p.energy=100;run.time=900;run.p.biomass=900;run.p.geneDNA=900;run.p.stage=6;for(let step of objectivePlan(run.p,"weapon:mandible"))if(!step.done)acquireEvolution(run.p,step.id,true);run.time+=100;selectNode("weapon:mandible")');
+assert(ev('mapNodeState(run.p,evoNodes()["weapon:mandible"]).acquired&&mapNodeState(run.p,evoNodes()["weapon:mandible"]).ready'));
+assert(elements.get('map-kind').textContent.includes('Acquisito'));assert(elements.get('map-kind').textContent.includes('migliorabile'));
+ev('selectNode("mod:mandible:force")');assert(ev('route.has("base:neural")&&route.has("weapon:mandible")'));
 returns('evolution','play');
-assert(!/id="evo-(list-view|picker|tabs|detail-view|path-view|functions)"/.test(fs.readFileSync(require("path").join(__dirname,"../app/src/main/assets/index.html"),"utf8")));
-console.log('PASS: home animation, complete map, every node rendered, unique coordinates, overview tap, specialization, alternatives, step, saved objective, one-step Back.');
+assert(!/id="(?:evo-(?:list-view|picker|tabs|detail-view|path-view|functions|objective|step|fit|minus|plus)|map-tools|map-links)"/.test(fs.readFileSync(require("path").join(__dirname,"../app/src/main/assets/index.html"),"utf8")));
+console.log('PASS: complete map, all nodes, local selected connections, viewport filtering, states and ranks, overview tap, saved data compatibility, single Back.');
 
 // Morphogenesis: tap-to-place, fixed paginated tray, contextual tools and cancelled drag.
 ev('menu();start();run.p.stage=3;run.p.weapons={mandible:1,acid:1,tail:1};run.p.sensors={photo:1};openMorph();let uiPart=allParts(run.p).find(o=>o.id==="acid");setPart(run.p,uiPart.key,uiPart.a,uiPart.rot,uiPart.s,true,false);morphSelect(uiPart.key)');

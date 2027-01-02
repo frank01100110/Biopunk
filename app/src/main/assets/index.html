@@ -47,29 +47,25 @@
 
 .hidden{display:none!important}
 #evolution{padding:0;background:#091915;backdrop-filter:none;overflow:hidden}
-#evolution .evo-panel{width:100%;height:100%;max-height:100%;max-width:980px;padding:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto 34%;border:none;border-radius:0;background:#10221e;overflow:hidden}
+#evolution .evo-panel{width:100%;height:100%;max-height:100%;max-width:980px;padding:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;border:none;border-radius:0;background:#10221e;overflow:hidden}
 #evolution button{min-height:44px;padding:7px 10px;font-size:13px;margin:0;width:auto}
 #evolution .workhead{position:static;margin:0;padding:9px 12px;background:#10221e;align-items:center}
 #evolution h2{font-size:21px}
 #evolution .workhead .tiny{font-size:12px;letter-spacing:0;text-transform:none;line-height:1.3}
 #evo-viewport{height:100%;min-height:0;border-radius:0;border-width:1px 0}
-#map-tools,#map-actions{display:flex;align-items:center;gap:6px;padding:6px 10px}
-#map-tools button{flex:auto;min-width:44px}
-#map-tools #evo-step{background:#284731;color:#dcffb9}
-#map-actions button{flex:1}
-#map-sheet{display:flex;flex-direction:column;min-height:0;background:linear-gradient(125deg,#1c352c,#0f211e);border-top:1px solid #456448}
-#map-info{flex:1;overflow:auto;touch-action:pan-y;padding:10px 14px 6px;font-size:14px;line-height:1.36;color:#d4e4dc}
+#map-actions{display:flex;align-items:center;gap:6px;padding:6px 10px}
+#map-actions{flex:none;padding:6px 12px 10px}#map-actions button{flex:1}
+#map-sheet{display:flex;flex-direction:column;min-height:0;max-height:min(32vh,260px);background:linear-gradient(125deg,#1c352c,#0f211e);border-top:1px solid #456448}
+#map-info{flex:0 1 auto;min-height:0;overflow:auto;touch-action:pan-y;padding:10px 14px 6px;font-size:14px;line-height:1.36;color:#d4e4dc}
 #map-info h3{margin:2px 0;font-size:18px;color:#edffe0}
 #map-kind{font-size:12px;font-weight:bold}
 #map-price{margin:5px 0;font-weight:600;color:#d5f6b6}
 #map-status{color:#ffdc9c}
-#map-links{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
-#map-links button{color:#c3dfca}
 #map-hint{position:absolute;bottom:5px;left:50%;transform:translateX(-50%);white-space:nowrap;pointer-events:none;color:#c1d9cb;font-size:11px;background:#0b1c19dc;border-radius:12px;padding:4px 8px}
 @media(orientation:landscape) and (max-height:600px){
- #evolution .evo-panel{grid-template-columns:58% 42%;grid-template-rows:auto minmax(0,1fr) auto}
+ #evolution .evo-panel{grid-template-columns:58% 42%;grid-template-rows:auto minmax(0,1fr)}
  #evolution .workhead{grid-column:1/3;padding:4px 10px}
- #map-sheet{grid-column:2;grid-row:2/4}
+ #map-sheet{grid-column:2;grid-row:2;max-height:none;align-self:stretch}#map-info{flex:1}
 }
 
 
@@ -95,16 +91,15 @@
 <div class="bottom hidden" id="bottom"><div class="ability"><span id="dashlabel">SPAZIO · Propulsione</span><span id="aimlabel">F · Mira automatica OFF</span></div><div class="mutbar" id="mutbar">Nessuna mutazione</div></div>
 <div class="toast hidden" id="toast"><b id="toasttitle"></b><p id="toasttext"></p></div>
 <div class="gesture-stick hidden" id="gesture-stick"><i id="gesture-knob"></i></div><div class="touchui" id="touch"><div class="stick" id="stick"><div class="knob" id="knob"></div></div></div><div id="organ-hud" class="hidden"><button id="organ-reorder" class="hidden">Ordina</button><div id="organ-commands"></div><div id="organ-status"></div></div>
-<div class="screen" id="menu"><div class="panel home-panel"><div class="home-art"><canvas id="home-specimen"></canvas><div class="title">BIOPUNK</div><div class="subtitle">Oltre la membrana</div></div><div class="home-actions"><button class="primary" id="start">GIOCA</button><button class="secondary" id="load-game">Carica partita</button><button class="secondary" id="atlas-open">Atlante biologico</button><button class="secondary home-settings" id="settings-open" aria-label="Impostazioni">⚙ Impostazioni</button></div><div class="tiny home-version">v1.6.0</div></div></div>
+<div class="screen" id="menu"><div class="panel home-panel"><div class="home-art"><canvas id="home-specimen"></canvas><div class="title">BIOPUNK</div><div class="subtitle">Oltre la membrana</div></div><div class="home-actions"><button class="primary" id="start">GIOCA</button><button class="secondary" id="load-game">Carica partita</button><button class="secondary" id="atlas-open">Atlante biologico</button><button class="secondary home-settings" id="settings-open" aria-label="Impostazioni">⚙ Impostazioni</button></div><div class="tiny home-version">v1.6.1</div></div></div>
 
 <div class="screen hidden" id="settings"><div class="panel"><div class="workhead"><h2>Impostazioni</h2><button class="secondary" id="settings-back">Menu</button></div><button class="secondary" id="guide-toggle">Guida attiva</button><button class="secondary" id="controls-mode">Comandi: Pulsanti</button><p class="desc">Touch: joystick e comandi anatomici. Gesti opzionali: trascina per muoverti, doppio tap per l’apparato selezionato, swipe verso l’alto per la propulsione. Pinch per zoom. PC: WASD, spazio, 1–9, F, Esc.</p></div></div>
 <div class="screen hidden" id="save-screen"><div class="panel workshop"><div class="workhead"><h2 id="save-title">Partite salvate</h2><button class="secondary" id="save-back">Indietro</button></div><p id="save-status" class="tiny"></p><div id="save-slots" class="save-slots"></div></div></div>
 <div class="screen hidden" id="evolution"><div class="panel workshop evo-panel"><div class="workhead"><div><h2 id="evo-title">Evoluzione</h2><p class="tiny" id="evo-resources"></p><p id="evo-location" class="tiny"></p></div><button class="secondary" id="evo-back">Indietro</button></div>
 <div id="evo-viewport"><canvas id="evo-canvas" aria-label="Mappa evolutiva. Trascina per esplorare e tocca un nodo per selezionarlo."></canvas><div id="map-hint"></div></div>
-<div id="map-tools"><button class="secondary" id="evo-minus" aria-label="Riduci">−</button><button class="secondary" id="evo-fit">Panoramica</button><button class="secondary" id="evo-step">Prossimo</button><button class="secondary" id="evo-plus" aria-label="Ingrandisci">+</button></div>
 <div id="map-sheet"><div id="map-info" aria-live="polite">
-<div id="map-kind"></div><h3 id="map-title"></h3><div id="map-desc"></div><div id="map-price"></div><div id="map-status"></div><div id="map-links"></div>
-</div><div id="map-actions"><button class="secondary" id="evo-objective"></button><button class="primary" id="evo-acquire"></button><button class="primary" id="evo-sandbox">Prova in sandbox</button></div></div>
+<div id="map-kind"></div><h3 id="map-title"></h3><div id="map-desc"></div><div id="map-price"></div><div id="map-status"></div>
+</div><div id="map-actions"><button class="primary" id="evo-acquire"></button><button class="primary" id="evo-sandbox">Prova in sandbox</button></div></div>
 
 
 
@@ -1050,7 +1045,7 @@ function selectNode(id,center=true){
 
 
 
-function evoZoom(f,cx,cy){let r=$('evo-canvas').getBoundingClientRect();cx??=r.width/2;cy??=r.height/2;let z=clamp(evoCam.z*f,.08,2.4);evoCam.x=cx-(cx-evoCam.x)*z/evoCam.z;evoCam.y=cy-(cy-evoCam.y)*z/evoCam.z;evoCam.z=z;mapDirty=true}
+function evoZoom(f,cx,cy){let r=$('evo-canvas').getBoundingClientRect();cx??=r.width/2;cy??=r.height/2;let z=clamp(evoCam.z*f,.08,2.4);evoCam.x=cx-(cx-evoCam.x)*z/evoCam.z;evoCam.y=cy-(cy-evoCam.y)*z/evoCam.z;evoCam.z=z;regionLabels=[];mapDirty=true}
 function evoPlayer(){return evoFrom==='atlas'?null:run?.p}
 function evoCategory(n){let [k,id]=n.id.split(':');if(k==='mod')return evoCategory(evoNodes()['weapon:'+id]);if(k==='sensor'||id==='pulse'||['crit','fast'].includes(id))return 'Percezione';if(k==='loc'||id==='dash'||id==='muscle'||id==='speed')return 'Locomozione';if(k==='weapon'){if(['osmotic','enzyme','proboscis'].includes(id))return 'Nutrizione';if(['spine','horn'].includes(id))return 'Difesa';return 'Predazione'}if(['oral','leech'].includes(id))return 'Nutrizione';if(k==='body')return 'Morfologia';if(['cuticle','mineral','support','skin'].includes(id))return 'Difesa';if(k==='secretion'||k==='syn'||['secretory','regen','magnet','photo'].includes(id))return 'Fisiologia';if(k==='mut')return 'Predazione';return 'Sviluppo cellulare'}
 
@@ -1063,9 +1058,7 @@ function evoCategory(n){let [k,id]=n.id.split(':');if(k==='mod')return evoCatego
 
 function evoReady(p,n){return !!p&&(run?.sandbox?evoRank(p,n.id)<n.max:evoStatus(p,n).ok)}
 
-function goalFor(p){let goal=p?.evoObjective;if(!goal||!evoNodes()[goal.id])return null;return {...goal,done:evoRank(p,goal.id)>=goal.rank}}
 function objectivePlan(p,id,rank=1){let nodes=evoNodes(),ordered=[],seen=new Set();function missingCount(k,vis=new Set()){if(!nodes[k]||vis.has(k)||evoRank(p,k)>0)return 0;let next=new Set(vis);next.add(k);let n=nodes[k];return 1+n.req.reduce((v,r)=>v+missingCount(r,next),0)+(n.any?.length?Math.min(...n.any.map(r=>missingCount(r,next))):0)}function visit(k,targetRank=1){if(seen.has(k)||!nodes[k])return;seen.add(k);let n=nodes[k];for(let q of n.req)visit(q);if(n.any?.length){let alt=[...n.any].sort((a,b)=>missingCount(a)-missingCount(b))[0];visit(alt)}ordered.push({id:k,rank:targetRank,done:evoRank(p,k)>=targetRank,ready:evoReady(p,n)})}visit(id,rank);return ordered}
-function setEvolutionGoal(id){let p=evoPlayer(),n=evoNodes()[id];if(!p||!n||evoRank(p,id)>=n.max)return false;let g=goalFor(p);if(g?.id===id&&!g.done){delete p.evoObjective}else p.evoObjective={id,rank:evoRank(p,id)+1};run.evoHudAt=-1;if(!run.sandbox)saveRunSlot('auto',true);renderEvolutionDetail();mapDirty=true;return true}
 
 
 
@@ -1094,14 +1087,14 @@ function evoListReason(p,n){
  return [need.length?'Nutriti per ottenere altri '+need.join(', '):'',wait>0?'Riprendi la partita per altri '+wait+' s':''].filter(Boolean).join(' · ')
 }
 function nextGrowth(p){
- let g=goalFor(p),custom=g&&!g.done;
- if(!custom){
+ let g;
+ {
   if(profile.guidance===false||run.sandbox)return null;
   let id=['base:colony','sensor:chemical','weapon:mandible','base:neural','base:complex','base:apex'].find(k=>evoNodes()[k]&&!evoRank(p,k));
   if(!id)return null;g={id,rank:1}
  }
  let steps=objectivePlan(p,g.id,g.rank).filter(x=>!x.done),q=steps.find(x=>x.ready)||steps[0];
- return q?{goal:g.id,custom:!!custom,node:evoNodes()[q.id]}:null
+ return q?{goal:g.id,node:evoNodes()[q.id]}:null
 }
 
 
@@ -1117,7 +1110,7 @@ function openEvolution(id=null,from='atlas'){
  hideAll();clearCameraTouches();mode='evolution';$('evolution').classList.remove('hidden');$('touch').classList.remove('show');
  evoPointers.clear();evoGesture=null;evoGraph();
  let p=evoPlayer(),step=p&&nextGrowth(p),ready=p&&eligibleEvolution(p);
- let first=network[id]?id:!p?'weapon:mandible':step?.custom||step&&evoReady(p,step.node)?step.node.id:ready.find(n=>!evoRank(p,n.id))?.id||ready[0]?.id||step?.node.id||'base:cell';
+ let first=network[id]?id:!p?'weapon:mandible':step&&evoReady(p,step.node)?step.node.id:ready.find(n=>!evoRank(p,n.id))?.id||ready[0]?.id||step?.node.id||'base:cell';
  evoCam.z=1;selectNode(first)
 }
 
@@ -1128,32 +1121,24 @@ function openEvolution(id=null,from='atlas'){
 
 
 function closeEvolution(){evoPointers.clear();evoGesture=null;clearCameraTouches();$('evolution').classList.add('hidden');if(evoFrom==='atlas'){mode='atlas';$('atlas').classList.remove('hidden');renderAtlas()}else if(evoFrom==='morph'){morphFrom=evoMorphFrom;mode='morph';$('morph').classList.remove('hidden');renderMorph()}else{mode='play';recoverPosition(run.p);syncControls();updateHUD()}}
+function mapNodeState(p,n){
+ let rank=p?evoRank(p,n.id):0,ready=!!p&&evoReady(p,n),acquired=rank>0;
+ return {rank,ready,acquired,complete:!!p&&rank>=n.max,color:!p?branchColors[evoCategory(n)]:acquired?'#a9ec9b':ready?'#ffe098':'#657f77'}
+}
 function renderEvolutionDetail(){
- let p=evoPlayer(),n=evoNodes()[evoSelected],st=p&&evoStatus(p,n),g=goalFor(p),group=evoCategory(n),done=p&&st.rank>=n.max,can=p&&(run.sandbox||st.ok&&nearNursery())&&!done;
+ let p=evoPlayer(),n=evoNodes()[evoSelected],st=p&&evoStatus(p,n),state=mapNodeState(p,n),done=state.complete,can=p&&(run.sandbox||st.ok&&nearNursery())&&!done;
  $('evo-resources').textContent=p?Math.floor(p.biomass)+' biomassa · '+Math.floor(p.geneDNA)+' DNA · '+Math.floor(p.energy)+'% energia':'Atlante biologico';
  $('evo-location').textContent=p?nurseryGuide():'Esplora i collegamenti';
- $('map-kind').style.color=branchColors[group];
- $('map-kind').textContent=group+(p?'  /  '+(done?'✓ Acquisito':evoReady(p,n)?'● Disponibile':'○ Bloccato')+(n.max>1?' · '+st.rank+'/'+n.max:''):'');
+ $('map-kind').style.color=state.color;
+ $('map-kind').textContent=p?(state.acquired?'✓ Acquisito'+(n.max>1?' · '+state.rank+'/'+n.max:'')+(state.ready?' · migliorabile':''):state.ready?'+ Disponibile':'○ Bloccato'):evoCategory(n);
  $('map-title').textContent=n.title;$('map-desc').textContent=n.desc;
- $('map-price').textContent=done||p&&run.sandbox?'':'Costo · '+(st?.bio??n.bio)+' biomassa · '+(st?.dna??n.dna)+' DNA · '+(st?.energy??Math.ceil(Math.min(35,6+n.bio*.16)))+'% energia';
- $('map-status').textContent=p?(done?'':can?'Conferma per sviluppare e tornare in gioco.':evoListReason(p,n)):'';
- let root=$('map-links');root.replaceChildren();
- function link(label,id){let b=document.createElement('button');b.className='secondary';b.textContent=label+evoName(id);b.onclick=()=>selectNode(id);root.append(b)}
- if(g&&!g.done&&g.id!==n.id)link('◎ Obiettivo · ',g.id);
- for(let id of [...n.req,...(n.any||[])])link((p&&evoRank(p,id)?'✓ ':'')+(n.any?.includes(id)?'Alternativa · ':'Prima · '),id);
- for(let id of neighbors)link('→ ',id);
- if(p&&!run.sandbox){
-  let help=document.createElement('p');help.style.color='#afc7bc';
-  help.textContent='Il cibo fornisce biomassa per i tessuti, DNA per i nuovi tratti ed energia per crescere e attaccare. Ogni nuovo tipo di flora, uovo o preda vale 3 DNA extra. Gli organi si innestano automaticamente.';
-  root.append(help)
- }
+ $('map-price').textContent=done||p&&run.sandbox?'':(state.acquired?'Miglioria · ':'')+(st?.bio??n.bio)+' biomassa · '+(st?.dna??n.dna)+' DNA · '+(st?.energy??Math.ceil(Math.min(35,6+n.bio*.16)))+'% energia';
+ $('map-status').textContent=p?(done||can?'':evoListReason(p,n)):[n.req.length?'Richiede '+n.req.map(evoName).join(', '):'',n.any?.length?'Alternativa: '+n.any.map(evoName).join(' oppure '):''].filter(Boolean).join(' · ');
  $('map-info').scrollTop=0;
- $('evo-objective').classList.toggle('hidden',!p||done||!!run?.sandbox);
- $('evo-objective').textContent=g?.id===n.id&&!g.done?'Rimuovi obiettivo':'Imposta obiettivo';
- $('evo-acquire').classList.toggle('hidden',!p);$('evo-acquire').disabled=!can;
- $('evo-acquire').textContent=done?'Acquisito':st?.rank?'Specializza':'Sviluppa';
+ $('evo-acquire').classList.toggle('hidden',!p||done);$('evo-acquire').disabled=!can;
+ $('evo-acquire').textContent=state.acquired?'Specializza':'Sviluppa';
  $('evo-sandbox').classList.toggle('hidden',!!p);
- $('evo-step').textContent=p?'Prossimo':'Centra'
+ $('map-actions').classList.toggle('hidden',!!p&&done)
 }
 function renderEvoScreen(t){drawEvolution(t)}
 
@@ -1171,41 +1156,53 @@ function mapBounds(r){
  evoCam.x=clamp(evoCam.x,r.width/2-966*z,r.width/2+966*z);
  evoCam.y=clamp(evoCam.y,r.height/2-768*z,r.height/2+768*z)
 }
+// A connection is visible only in the selected lineage or adjacent to the
+// selected node, and only if both endpoints are in the current viewport.
+function visibleMapLinks(r,cam=evoCam){
+ let {x,y,z}=cam,inside=q=>q.x*z+x>=-31*z&&q.x*z+x<=r.width+31*z&&q.y*z+y>=-31*z&&q.y*z+y<=r.height+31*z;
+ return evoLinks.filter(([a,b])=>(a===evoSelected||b===evoSelected||route.has(a)&&route.has(b))&&inside(network[a])&&inside(network[b]))
+}
 function drawEvolution(t){
  if(mode!=='evolution')return;
  let cv=$('evo-canvas'),r=cv.getBoundingClientRect();
  if(mapWidth!==r.width||mapHeight!==r.height){mapWidth=r.width;mapHeight=r.height;mapCenter(evoSelected)}
  if(!mapDirty&&t-mapFrame<.10&&t>=mapFrame)return;
  mapBounds(r);mapDirty=false;mapFrame=t;
- let {c,w,h,d}=canvasFrame(cv),p=evoPlayer(),{x,y,z}=evoCam,small=z<.64,g=goalFor(p);
+ let {c,w,h,d}=canvasFrame(cv),p=evoPlayer(),{x,y,z}=evoCam,small=z<.64;
  $('map-hint').textContent=small?'Tocca una zona per ingrandire':p?'✓ Acquisito   + Disponibile   ○ Bloccato':'Trascina per esplorare · Tocca per selezionare';
  c.fillStyle='#081916';c.fillRect(0,0,w,h);c.save();c.scale(d,d);c.translate(x,y);c.scale(z,z);
- for(let [a,b,alt] of evoLinks){
-  let u=network[a],v=network[b],hot=route.has(a)&&route.has(b),next=a===evoSelected;
-  c.beginPath();c.moveTo(u.x,u.y);let mid=(u.y+v.y)/2;
-  c.bezierCurveTo(u.x,mid,v.x,mid,v.x,v.y);
-  c.lineWidth=(hot?2.5:next?1.7:1)/z;c.strokeStyle=hot?'#d6f59c':next?'#8ddfc8aa':'#52816e33';
-  c.setLineDash(alt?[6/z,5/z]:[]);c.stroke()
+ for(let [a,b,alt] of visibleMapLinks(r)){
+  let u=network[a],v=network[b],hot=route.has(a)&&route.has(b);
+  let dx=v.x-u.x,dy=v.y-u.y,len=hyp(dx,dy),pad=small?25:38;
+  if(len<=2*pad)continue;
+  // End the line at each node's outer edge, never at its center.
+  c.beginPath();c.moveTo(u.x+dx/len*pad,u.y+dy/len*pad);
+  c.lineTo(v.x-dx/len*pad,v.y-dy/len*pad);
+  c.lineWidth=(hot?2.1:1.6)/z;c.strokeStyle=hot?'#b8e3ad':'#729f91';
+  c.setLineDash(alt?[5/z,4/z]:[]);c.stroke()
  }
  c.setLineDash([]);
  for(let q of evoLayout){
   if(q.x*z+x < -70*z||q.y*z+y < -90*z||q.x*z+x>r.width+70*z||q.y*z+y>r.height+50*z)continue;
-  let n=evoNodes()[q.id],selected=q.id===evoSelected,owned=p&&evoRank(p,q.id),ready=p&&evoReady(p,n),color=branchColors[q.group];
+  let n=evoNodes()[q.id],selected=q.id===evoSelected,{rank,ready,acquired,color}=mapNodeState(p,n);
   c.save();c.translate(q.x,q.y);
-  let onPath=route.has(q.id)||neighbors.has(q.id),target=g&&!g.done&&g.id===q.id;
-  c.globalAlpha=onPath||target||ready||small?.99:.53;
   function disc(rad,fill,stroke,lw){c.beginPath();c.arc(0,0,rad,0,TAU);c.fillStyle=fill;c.fill();if(stroke){c.lineWidth=lw;c.strokeStyle=stroke;c.stroke()}}
-  if(selected||target)disc(39,'#b3ec9224',target?'#ffcd79':'#ddffaa',small?2/z:2);
-  if(small){disc(selected?30:23,color,owned?'white':null,5);c.restore();continue}
-  let glow=c.createRadialGradient(0,0,3,0,0,32);glow.addColorStop(0,owned?'#436841':'#224537');glow.addColorStop(1,'#0e2420');
-  disc(31,glow,color,selected?2.5:1.6);
-  c.save();drawGraphGlyph(c,n,t);c.restore();
+  // Paint an opaque backing so no edge can show through an unrelated node.
+  disc(small?31:41,'#081916');
+  if(selected)disc(small?34:39,'#142d27','#e7f2dc',small?2/z:1.6);
+  if(small){disc(selected?26:21,color,acquired?'#e1ffdc':null,4);c.restore();continue}
+  let glow=c.createRadialGradient(0,0,3,0,0,32);
+  glow.addColorStop(0,acquired?'#466c41':ready?'#4b4530':'#172a27');glow.addColorStop(1,acquired?'#203f29':ready?'#282d23':'#0e2420');
+  disc(31,glow,color,acquired?2.8:selected||ready?2.2:1.4);
+  c.save();c.globalAlpha=p&&!acquired&&!ready?.58:1;drawGraphGlyph(c,n,t);c.restore();
   c.textAlign='center';
-  if(owned||ready){c.save();c.translate(24,-22);disc(10,ready?'#ffe295':'#abeca8');c.font='bold 14px sans-serif';c.fillStyle='#10231e';c.fillText(ready?'+':'✓',0,5);c.restore()}
+  if(acquired||ready){c.save();c.translate(24,-22);disc(10,acquired?'#a9ec9b':'#ffe098','#081916',1.3);c.font='bold 14px sans-serif';c.fillStyle='#10231e';c.fillText(acquired?'✓':'+',0,5);c.restore()}
+  // Acquired ranks remain marked green even when a further rank is ready.
+  if(acquired&&ready){c.save();c.translate(-24,-22);disc(7,'#ffe098','#081916',1.3);c.font='bold 11px sans-serif';c.fillStyle='#10231e';c.fillText('+',0,4);c.restore()}
   c.font='600 12px system-ui';let lines=[''];
   for(let word of n.title.split(' ')){let i=lines.length-1;if(lines[i]&&lines[i].length+word.length>16)lines.push(word);else lines[i]+=(lines[i]?' ':'')+word}
-  c.fillStyle='#081916ed';c.fillRect(-65,40,130,lines.length*14+4);
-  c.fillStyle=selected?'#e1ffae':'#ebf3e7';lines.forEach((line,i)=>c.fillText(line,0,53+i*14,126));c.restore()
+  c.fillStyle='#081916';c.fillRect(-65,40,130,lines.length*14+4);
+  c.fillStyle=acquired?'#bff2b1':ready?'#ffe6ac':selected?'#edf5e6':'#9ab0a6';lines.forEach((line,i)=>c.fillText(line,0,53+i*14,126));c.restore()
  }
  c.restore();
  regionLabels=[];
@@ -1239,13 +1236,6 @@ function mapTap(px,py){
 
 function wireEvolution(){
  let cv=$('evo-canvas');$('evo-back').onclick=navigateBack;
- $('evo-objective').onclick=()=>setEvolutionGoal(evoSelected);
- $('evo-plus').onclick=()=>evoZoom(1.3);$('evo-minus').onclick=()=>evoZoom(1/1.3);
- $('evo-fit').onclick=evoFit;
- $('evo-step').onclick=()=>{
-  let p=evoPlayer(),step=p&&nextGrowth(p);
-  selectNode(step?.node.id||(p&&eligibleEvolution(p)[0]?.id)||evoSelected)
- };
  $('evo-acquire').onclick=()=>{if(mode!=='evolution'||evoFrom==='atlas'||!run||(!run.sandbox&&!nearNursery()))return;let p=run.p,before=new Set(allParts(p).map(o=>o.key)),commands=new Set(commandList(p).map(o=>o.id));
  if(!acquireEvolution(p,evoSelected,run.sandbox))return;
  let fresh=allParts(p).filter(o=>!before.has(o.key));

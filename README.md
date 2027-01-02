@@ -1,6 +1,6 @@
 # BIOPUNK — Oltre la membrana
 
-Action roguelike originale per Android, versione 1.6.0. 
+Action roguelike originale per Android, versione 1.6.1. 
 Ecosistema procedurale continuo, sviluppo anatomico a prerequisiti, combattimento in tempo reale e salvataggi locali.
 
 ## Build locale (Termux)
@@ -22,7 +22,7 @@ git switch --detach origin/main &&
 bash ./gradlew --daemon --build-cache -Pandroid.aapt2FromMavenOverride="$PREFIX/bin/aapt2" -PapkExportDir="$HOME/storage/downloads" :app:exportDebugApk
 ```
 
-Output: **BIOPUNK-1.6.0-debug.apk** direttamente in Download.
+Output: **BIOPUNK-1.6.1-debug.apk** direttamente in Download.
 Il task verifica il contenuto dell'APK e la copia. Firma debug standard, package invariato.
 
 ## Test del motore
@@ -31,6 +31,13 @@ Il task verifica il contenuto dell'APK e la copia. Firma debug standard, package
 node tests/game-smoke.js
 ```
 Il test usa DOM/Canvas simulati e non sostituisce un test su un dispositivo Android reale.
+
+## Novità 1.6.1 — Diagramma essenziale
+
+- Rimossi i pulsanti di zoom, panoramica, prossimo passo, obiettivo e i collegamenti testuali. Trascina la mappa, usa due dita per lo zoom e tocca direttamente i nodi.
+- Verde con spunta per gli apparati acquisiti (anche se migliorabili), ambra con + per gli sviluppi disponibili, grigio per quelli bloccati. La selezione ha un anello chiaro separato.
+- Sono disegnate solo le connessioni pertinenti alla selezione con estremi nella zona visibile, senza linee sotto le icone o i nomi. I prerequisiti alternativi rimangono tratteggiati.
+- Scheda compatta con effetto, costo, eventuali requisiti mancanti e pulsante Sviluppa. I vecchi salvataggi rimangono compatibili; gli obiettivi manuali precedenti non condizionano più la guida.
 
 ## Novità 1.6.0 — Mappa evolutiva
 
