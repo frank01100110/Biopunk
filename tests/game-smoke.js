@@ -205,3 +205,19 @@ back();assert(!elements.get('evo-goal').classList.contains('hidden'));
 ev('evoListTab="all";$("evo-list-search").value="Mandibole";renderEvoCards()');assert(ev('evoCards.length>0&&evoCards.every(q=>q.node.title.toLowerCase().includes("mandibole")||q.node.desc.toLowerCase().includes("mandibole"))'));
 ev('saveRunSlot("2");menu();loadRunSlot("2")');assert(ev('goalFor(run.p).id==="weapon:mandible"'));
 console.log('PASS: visual gallery, research, hierarchical navigation, non-destructive previews, guided objective and persisted goal.');
+
+// Laboratory sections, functional grouping, individual plans, in-theme picker and morph navigation.
+ev('menu();start();run.time=240;run.p.biomass=700;run.p.geneDNA=400;run.p.energy=100;acquireEvolution(run.p,"base:colony",true);let labCam=run.map.nurseries[0];run.p.x=labCam.x;run.p.y=labCam.y;openEvolution(null,"run")');
+assert(ev('evoSection==="develop"&&evoCards.every(q=>evoRank(run.p,q.node.id)===0)'));
+assert(elements.get('evo-functions').children.length>=5);
+ev('evoSetCategory("Percezione");evoListTab="all";renderEvoCards()');assert(ev('evoCards.length>0&&evoCards.every(q=>evoCategory(q.node)==="Percezione")'));
+ev('evoSetSection("specialize")');assert(ev('evoCards.every(q=>evoSpecialization(run.p,q.node))'));
+ev('acquireEvolution(run.p,"weapon:mandible",true);evoSetSection("specialize");evoListTab="all";renderEvoCards();evoFamily="weapon:mandible";renderEvoCards()');
+assert(ev('evoCards.every(q=>evoFamilyKey(q.node)==="weapon:mandible")&&evoCards.some(q=>q.node.id==="mod:mandible:force")'));
+ev('openEvoDetail("mod:mandible:force")');assert(!elements.get('evo-actionbar').classList.contains('hidden'));assert(ev('evoPreview!==run.p&&!run.p.mods.mandible&&evoPreview.mods.mandible.force===1'));
+ev('openEvoPath("mod:mandible:force")');assert(ev('evoView==="path"&&evoPathCards.at(-1).node.id==="mod:mandible:force"'));assert(elements.get('evo-actionbar').classList.contains('hidden'));
+ev('openEvoGraph("mod:mandible:force");$("evo-target").onclick()');assert(ev('evoPicker'));assert(elements.get('evo-target-options').children.length>0);back();assert(!ev('evoPicker'));assert(ev('evoView==="graph"'));back();assert(ev('evoView==="path"'));back();assert(ev('evoView==="detail"'));back();assert(ev('evoView==="list"'));
+ev('openLabMorph()');assert.equal(ev('mode'),'morph');elements.get('morph-back').onclick();assert(ev('mode==="evolution"&&evoView==="list"&&evoSection==="specialize"'));
+ev('evoSetSection("develop");evoListTab="owned";renderEvoCards()');assert(ev('evoCards.some(q=>q.node.id==="weapon:mandible")'));
+const labMarkup=fs.readFileSync(require('path').join(__dirname,'../app/src/main/assets/index.html'),'utf8').split('<script>')[0].split('id="evolution"')[1].split('id="upgrade"')[0];assert(!labMarkup.includes('<select'));assert(!code.includes("circ(0,6,R+4,'#03090977')"));
+console.log('PASS: laboratory sections, biological categories, apparatus-specific specializations, guided path, custom picker, fixed action bar, morph return and removed shadow.');

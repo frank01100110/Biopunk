@@ -1,6 +1,6 @@
 # BIOPUNK — Oltre la membrana
 
-Action roguelike originale per Android, versione 1.2.0. 
+Action roguelike originale per Android, versione 1.3.0. 
 Ecosistema procedurale continuo, sviluppo anatomico a prerequisiti, combattimento in tempo reale e salvataggi locali.
 
 ## Build locale (Termux)
@@ -22,7 +22,7 @@ git switch --detach origin/main &&
 bash ./gradlew --daemon --build-cache -Pandroid.aapt2FromMavenOverride="$PREFIX/bin/aapt2" -PapkExportDir="$HOME/storage/downloads" :app:exportDebugApk
 ```
 
-Output: **BIOPUNK-1.2.0-debug.apk** direttamente in Download.
+Output: **BIOPUNK-1.3.0-debug.apk** direttamente in Download.
 Il task verifica il contenuto dell'APK e la copia. Firma debug standard, package invariato.
 
 ## Test del motore
@@ -31,6 +31,13 @@ Il task verifica il contenuto dell'APK e la copia. Firma debug standard, package
 node tests/game-smoke.js
 ```
 Il test usa DOM/Canvas simulati e non sostituisce un test su un dispositivo Android reale.
+
+## Novità 1.3.0 — Laboratorio evolutivo
+
+- Interfaccia a tutto schermo con sezioni Sviluppo, Specializzazione (per apparato acquisito) e Morfogenesi (camera e complessità richieste). Categorie biologiche visive, stati espliciti e schede anatomiche.
+- Elenco verticale del percorso suggerito per ogni tratto, prerequisiti alternativi, prossimo passo e sviluppi successivi; il grafo originale rimane secondario e il suo selettore è una lista integrata con ricerca.
+- Pulsante di acquisizione sempre visibile nel dettaglio; i costi e i requisiti reali rimangono invariati. Eliminata l'ombra sotto l'organismo. Nessun nuovo apparato o modifica ai salvataggi.
+- Le specializzazioni sono quelle già implementate (forza, portata, rapidità, ranghi e mutazioni pertinenti); il sistema di riproduzione non è stato ampliato in questa versione.
 
 ## Novità 1.2.0 — Selettore evolutivo
 
