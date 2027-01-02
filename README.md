@@ -1,6 +1,6 @@
 # BIOPUNK — Oltre la membrana
 
-Action roguelike originale per Android, versione 1.4.0. 
+Action roguelike originale per Android, versione 1.5.0. 
 Ecosistema procedurale continuo, sviluppo anatomico a prerequisiti, combattimento in tempo reale e salvataggi locali.
 
 ## Build locale (Termux)
@@ -22,7 +22,7 @@ git switch --detach origin/main &&
 bash ./gradlew --daemon --build-cache -Pandroid.aapt2FromMavenOverride="$PREFIX/bin/aapt2" -PapkExportDir="$HOME/storage/downloads" :app:exportDebugApk
 ```
 
-Output: **BIOPUNK-1.4.0-debug.apk** direttamente in Download.
+Output: **BIOPUNK-1.5.0-debug.apk** direttamente in Download.
 Il task verifica il contenuto dell'APK e la copia. Firma debug standard, package invariato.
 
 ## Test del motore
@@ -31,6 +31,14 @@ Il task verifica il contenuto dell'APK e la copia. Firma debug standard, package
 node tests/game-smoke.js
 ```
 Il test usa DOM/Canvas simulati e non sostituisce un test su un dispositivo Android reale.
+
+## Novità 1.5.0 — Guida alla crescita
+
+- Gioca apre la creazione della cellula. Rimossi il negozio e i bonus permanenti per le nuove partite. I salvataggi conservano le statistiche già registrate.
+- Raggiungi i punti luminosi. Per la cooperazione cellulare servono 34 biomassa, 10 DNA, 12% di energia e almeno 22 secondi di gioco. Entra nella camera indicata, apri Evoluzione e conferma lo sviluppo.
+- Il cibo fornisce biomassa, DNA ed energia. La prima fonte di ogni tipo di flora, uovo o preda nella partita aggiunge 3 DNA. Il costo energetico è arrotondato per eccesso al punto intero mostrato.
+- Apri una scheda e imposta un obiettivo per cambiare percorso. Puoi disattivare i suggerimenti da Impostazioni. I menu sospendono la maturazione.
+- Gli apparati nuovi si innestano automaticamente alla conferma. La morfogenesi rimane facoltativa per modificare l’anatomia o recuperare parti in riserva.
 
 ## Novità 1.4.0 — Editor morfogenetico
 

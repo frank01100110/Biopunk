@@ -157,15 +157,14 @@ console.log('PASS: modular port position, load and cycle protection, complete sa
 const back=()=>ev('window.biopunkBack()');
 function returns(from,to){assert.equal(ev('mode'),from);assert.equal(back(),false);assert.equal(ev('mode'),to)}
 ev('menu()');assert.equal(back(),true);
-ev('playMenu();openEditor()');returns('editor','play-menu');returns('play-menu','menu');
-ev('playMenu();meta()');returns('meta','play-menu');returns('play-menu','menu');
+ev('openEditor()');returns('editor','menu');
 ev('mode="settings";$("settings").classList.remove("hidden")');returns('settings','menu');
 ev('openSaveScreen("load")');returns('saves','menu');
 ev('openAtlas();atlasTab="anatomy";atlasSelected="weapon:mandible";atlasSpeciesDetail=true;renderAtlas();openEvolution("weapon:mandible","atlas")');returns('evolution','atlas');assert(ev('atlasSpeciesDetail&&atlasSelected==="weapon:mandible"'));returns('atlas','atlas');assert(!ev('atlasSpeciesDetail'));returns('atlas','menu');
 ev('start();let navRun=run;run.p.biomass=77;openEvolution(null,"run")');returns('evolution','play');assert(ev('run===navRun&&run.p.biomass===77'));returns('play','pause');assert(ev('readRunSlot("auto").meta.id===run.saveId'));ev('openSaveScreen("save","pause")');returns('saves','pause');returns('pause','play');assert(ev('run===navRun'));
 ev('openMorph("run");openEvolution("weapon:mandible","morph");openMorph("evolution")');returns('morph','evolution');returns('evolution','morph');returns('morph','play');
 ev('openEvolution("weapon:mandible","run");openMorph("evolution")');returns('morph','evolution');returns('evolution','play');
-ev('finish(false,true)');returns('end','play-menu');returns('play-menu','menu');
+ev('finish(false,true)');returns('end','menu');
 ev('openAtlas();atlasTab="anatomy";atlasSelected="weapon:mandible";atlasSpeciesDetail=true;renderAtlas();openEvolution("weapon:mandible","atlas");startSandbox()');returns('morph','play');ev('sandboxPanel()');returns('sandbox','play');returns('play','pause');returns('pause','play');ev('finish(false,true)');assert.equal(ev('mode'),'evolution');returns('evolution','atlas');assert(ev('atlasSpeciesDetail'));returns('atlas','atlas');returns('atlas','menu');
 assert(/#evo-viewport\{position:relative/.test(fs.readFileSync(require('path').join(__dirname,'../app/src/main/assets/index.html'),'utf8')));
 console.log('PASS: Android back delegates every active mode, preserves run and atlas detail, returns from sandbox, root exits, and graph viewport contains canvas.');
@@ -177,7 +176,7 @@ ev('let lowerSignal=perceivedVisuals.get(signalTest).value;run.time+=.05;renderP
 ev('run.time+=.9;renderPerceived(signalTest,"detail",[],"food",()=>seenPaint++)');assert(ev('perceivedVisuals.get(signalTest).value>.99'));ev('run.time+=.05;renderPerceived(signalTest,null,[],"food",()=>seenPaint++)');assert(ev('perceivedVisuals.get(signalTest).value<1'));ev('run.time+=.9;renderPerceived(signalTest,null,[],"food",()=>seenPaint++)');assert(ev('perceivedVisuals.get(signalTest).value<.025'));
 assert(!/function drawSignal\(/.test(code));
 // Reproduce the user's C1 situation, far from a camera, then return to develop.
-ev('wireEvolution();start();run.time=74;run.p.biomass=125;run.p.geneDNA=59;run.p.energy=96;let cameraHome=run.map.nurseries[0];run.p.x=cameraHome.x+250;run.p.y=cameraHome.y;updateHUD()');assert(!ev('nearNursery()'));assert(!elements.get('evo-open').classList.contains('hidden'));assert(ev('run.evoReadyIds.includes("base:colony")&&nearestNursery().n===cameraHome'));assert(elements.get('evo-guide').textContent.includes('Camera'));ev('openEvolution(null,"run")');assert.equal(ev('mode'),'evolution');assert(ev('evoSelected==="base:colony"'));assert(elements.get('evo-acquire').disabled);elements.get('evo-acquire').onclick();assert.equal(ev('run.p.stage'),1);
+ev('wireEvolution();start();run.time=74;run.p.biomass=125;run.p.geneDNA=59;run.p.energy=96;let cameraHome=run.map.nurseries[0];run.p.x=cameraHome.x+cameraHome.r+15;run.p.y=cameraHome.y;updateHUD()');assert(!ev('nearNursery()'));assert(!elements.get('evo-open').classList.contains('hidden'));assert(ev('run.evoReadyIds.includes("base:colony")&&nearestNursery().n===cameraHome'));assert(elements.get('evo-guide').textContent.includes('Camera'));ev('openEvolution(null,"run")');assert.equal(ev('mode'),'evolution');assert(ev('evoSelected==="base:colony"'));assert(elements.get('evo-acquire').disabled);elements.get('evo-acquire').onclick();assert.equal(ev('run.p.stage'),1);
 ev('closeEvolution();run.p.x=cameraHome.x;run.p.y=cameraHome.y;openEvolution("base:colony","run")');assert(!elements.get('evo-acquire').disabled);elements.get('evo-acquire').onclick();assert.equal(ev('run.p.stage'),2);assert(ev('run.p.biomass===91&&run.p.geneDNA===49'));
 assert(!/id="archive(?:-open)?"/.test(fs.readFileSync(require('path').join(__dirname,'../app/src/main/assets/index.html'),'utf8').split('<script>')[0]));assert.equal(ev('profile.archive.length'),0);assert(ev('savePrefix==="biopunk_save_110_"'));
 console.log('PASS: no sensory proxies, gradual opacity/detail, evolution always accessible, nearest-camera guidance, acquisition gated, archive removed, save schema retained.');
@@ -192,7 +191,7 @@ console.log('PASS: shared perception compositing, immutable map caching, camera 
 
 // Evolution gallery, objective and non-destructive comparison.
 ev('menu();start();run.time=74;run.p.biomass=125;run.p.geneDNA=59;run.p.energy=96;openEvolution(null,"run")');
-assert(ev('evoView==="list"&&evoListTab==="ready"&&evoCards.length>0&&evoCards.every(q=>evoReady(run.p,q.node))'));
+assert(ev('evoView==="list"&&evoListTab==="all"&&evoCards.length>0&&evoCards.some(q=>evoReady(run.p,q.node))'));
 assert(elements.get('evo-graph-view').classList.contains('hidden'));
 ev('renderEvoScreen(1);openEvoDetail("base:colony")');
 assert(ev('evoView==="detail"&&evoPreview!==run.p&&evoPreview.stage===2&&run.p.stage===1&&run.p.biomass===125&&evoRank(run.p,"base:colony")===0'));
@@ -208,7 +207,7 @@ console.log('PASS: visual gallery, research, hierarchical navigation, non-destru
 
 // Laboratory sections, functional grouping, individual plans, in-theme picker and morph navigation.
 ev('menu();start();run.time=240;run.p.biomass=700;run.p.geneDNA=400;run.p.energy=100;acquireEvolution(run.p,"base:colony",true);let labCam=run.map.nurseries[0];run.p.x=labCam.x;run.p.y=labCam.y;openEvolution(null,"run")');
-assert(ev('evoSection==="develop"&&evoCards.every(q=>evoRank(run.p,q.node.id)===0)'));
+assert(ev('evoSection==="develop"&&evoCards.every(q=>!q.node.id.startsWith("mod:"))'));
 assert(elements.get('evo-functions').children.length>=5);
 ev('evoSetCategory("Percezione");evoListTab="all";renderEvoCards()');assert(ev('evoCards.length>0&&evoCards.every(q=>evoCategory(q.node)==="Percezione")'));
 ev('evoSetSection("specialize")');assert(ev('evoCards.every(q=>evoSpecialization(run.p,q.node))'));
@@ -232,3 +231,21 @@ ev('morphPageTo(1)');assert(ev('morphPage===1'));assert(elements.get('morph-orga
 ev('morphTabTo("body")');assert(elements.get('morph-organ-panel').classList.contains('hidden'));assert(!elements.get('morph-body-panel').classList.contains('hidden'));ev('setMorphShape(run.p,{length:1.5,width:1.25});refreshMorphStats()');assert.equal(elements.get('morph-length-val').textContent,'150%');ev('morphTabTo("organs");morphSelect(uiPart.key);morphPayloadSheet(true)');assert(ev('morphPayloadOpen'));back();assert(ev('mode==="morph"&&!morphPayloadOpen'));
 ev('start();growLocomotion(run.p,"flagellum");openMorph();let c1dash=allParts(run.p).find(o=>o.type==="dash");assertC1();function assertC1(){if(!c1dash)throw Error("missing dash");setPart(run.p,c1dash.key,c1dash.a,c1dash.rot,c1dash.s,false,false);paintOrganism(ctx,run.p,1);drawMorph($("morph-preview"),run.p,1)}');assert(ev('run.p.stage===1&&abilityMounted(run.p,"dash")'));
 console.log('PASS: tap placement, non-destructive cancelled drag, no tap relocation, paginated tray, body controls, secretion back and primordial organ rendering.');
+
+// Use the same confirmation handler as the Android WebView.
+ev('menu();profile.vit=5;profile.atk=5;start();let cleanStats=[run.p.max,run.p.damage];profile.vit=0;profile.atk=0;start()');
+assert(ev('cleanStats[0]===run.p.max&&cleanStats[1]===run.p.damage&&run.guideId==="base:colony"'));
+assert(!/playMenu|Evoluzione permanente|profile\.(atk|vit)/.test(code));
+ev('run.p.energy=99;gain(10,"flora:a",15);gain(10,"flora:a",15);updateHUD()');
+assert(ev('run.gains.amount.join(",")==="14,7,1"&&run.p.energy===100'));
+assert.equal(elements.get('plus-energy').textContent,'+1% Energia');
+ev('run.time=2;updateHUD();openEvolution(null,"run");evoSetCategory("Percezione")');
+assert(elements.get('gains').classList.contains('hidden'));
+assert(ev('evoCards.length>0&&evoCards.every(q=>!evoReady(run.p,q.node))'));
+assert(ev('evoListReason(run.p,evoNodes()["base:colony"]).includes("20 biomassa")'));
+ev('closeEvolution();let home15=run.map.nurseries[0];run.p.x=home15.x;run.p.y=home15.y;run.time=450;gain(2500);function develop15(id){openEvolution(id,"run");if($("evo-acquire").disabled)throw Error(id+" "+$("evo-action-status").textContent);$("evo-acquire").onclick();if(mode!=="play")throw Error(mode)};develop15("base:colony");run.time+=30;develop15("sensor:chemical")');
+assert(ev('sensorPorts(run.p).some(o=>o.id==="chemical")&&run.growth.keys.length>0'));
+ev('for(let step of objectivePlan(run.p,"weapon:mandible"))if(!step.done){run.time+=50;run.p.energy=100;develop15(step.id)}');
+assert(ev('commandList(run.p).some(c=>c.id==="mandible")&&commandNodes.has("mandible")&&allParts(run.p).every(o=>!o.stored)'));
+ev('menu();loadRunSlot("auto")');assert(ev('commandNodes.has("mandible")&&run.foodDiversity["flora:a"]===1'));
+console.log('PASS: resource deltas, diversity, capped energy, guidance, blocked categories, automatic sensor and mandible installation, action button and autosave.');
