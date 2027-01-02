@@ -1,6 +1,6 @@
 # BIOPUNK — Oltre la membrana
 
-Action roguelike originale per Android, versione 1.3.0. 
+Action roguelike originale per Android, versione 1.4.0. 
 Ecosistema procedurale continuo, sviluppo anatomico a prerequisiti, combattimento in tempo reale e salvataggi locali.
 
 ## Build locale (Termux)
@@ -22,7 +22,7 @@ git switch --detach origin/main &&
 bash ./gradlew --daemon --build-cache -Pandroid.aapt2FromMavenOverride="$PREFIX/bin/aapt2" -PapkExportDir="$HOME/storage/downloads" :app:exportDebugApk
 ```
 
-Output: **BIOPUNK-1.3.0-debug.apk** direttamente in Download.
+Output: **BIOPUNK-1.4.0-debug.apk** direttamente in Download.
 Il task verifica il contenuto dell'APK e la copia. Firma debug standard, package invariato.
 
 ## Test del motore
@@ -31,6 +31,13 @@ Il task verifica il contenuto dell'APK e la copia. Firma debug standard, package
 node tests/game-smoke.js
 ```
 Il test usa DOM/Canvas simulati e non sostituisce un test su un dispositivo Android reale.
+
+## Novità 1.4.0 — Editor morfogenetico
+
+- Schermata a tutto schermo, organismo sempre visibile, inventario paginato a tre innesti e due modalità separate (Organi/Corpo). Il corpo si regola con cursori o maniglie.
+- Seleziona un organo, tocca Posiziona/Sposta e quindi un punto del corpo; alternativa drag-and-drop o installazione automatica. Controlli contestuali, rotazione/dimensione e sgancio. Le secrezioni hanno un pannello dedicato anziché un menu nativo.
+- Posizionamento al rilascio, nessuna mutazione durante il trascinamento, distinzione fra tocco e drag, annullamento dei gesti, zoom dell'anteprima stabile e rendering corretto degli innesti anche nella cellula C1.
+- Conservati i salvataggi, costi e meccaniche di innesto. Il layout effettivo richiede verifica sul telefono.
 
 ## Novità 1.3.0 — Laboratorio evolutivo
 
